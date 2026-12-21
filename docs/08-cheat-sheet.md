@@ -32,7 +32,8 @@ Euclidean distance dist(a, b) = ‖a − b‖ = √(Σ (aᵢ − bᵢ)²)  ≥ 0
 law of cosines     ‖a − b‖²   = ‖a‖² + ‖b‖² − 2 a·b
 ```
 
-All O(d). Cosine as implemented = 3 passes (dot + 2 norms) ≈ 2.5× a dot product (Exp 8).
+All O(d). Cosine as implemented = dot + 2 norms = 7 passes including input validation, vs 3 for
+`dot`; measured ≈ 2.4× a dot product (Exp 8).
 [02](02-vector-mathematics.md)
 
 ## Key relationships between metrics
@@ -47,7 +48,7 @@ All O(d). Cosine as implemented = 3 passes (dot + 2 norms) ≈ 2.5× a dot produ
 
 | Misconception | Reality (this model) |
 |---|---|
-| Cosine 0.8 = "80% similar" | Unrelated texts score ~0.8; scores cluster in 0.76–1.0 |
+| Cosine 0.8 = "80% similar" | Unrelated texts score ~0.8; every score measured here lay in 0.7599–1.0 |
 | Opposites score negative | Negation 0.96, antonyms 0.95: near-duplicates |
 | Unrelated texts score ~0 | PostgreSQL vs Elephant: 0.81 |
 | A paraphrase beats a negation | Paraphrase 0.895 < negation 0.960 |
@@ -80,7 +81,7 @@ All O(d). Cosine as implemented = 3 passes (dot + 2 norms) ≈ 2.5× a dot produ
 | Relevant chunk ranked low | Dilution by unrelated text | Smaller, coherent chunks |
 | Relevant text never matched | Truncation beyond the token limit | Check token counts; chunk |
 | Mixed chunk appears for unrelated queries | Multi-topic averaging | Split by topic |
-| Long documents always on top | Raw dot product on unnormalized vectors | Cosine, or normalize first |
+| Same documents on top for every query | Raw dot product on unnormalized vectors (the longest vectors win) | Cosine, or normalize first |
 | Results silently degrade after an upgrade | Mixed model versions or settings in one index | Model identity in the cache key; re-embed |
 | Threshold accepts everything | Model-specific score floor (~0.76–0.8 here) | Rank and take top K; calibrate if needed |
 
@@ -91,6 +92,7 @@ All O(d). Cosine as implemented = 3 passes (dot + 2 norms) ≈ 2.5× a dot produ
 | First run takes minutes | Model download (~470 MB) into `.model-cache/`; later loads ~0.8 s |
 | `VectorError: DIMENSION_MISMATCH` | Vectors from different models mixed; check `MODEL.dimensions` |
 | `VectorError: ZERO_VECTOR` | An empty or degenerate embedding; inspect the input text |
+| `VectorError: NUMERIC_UNDERFLOW` | Values so tiny their squares round to 0; rescale before normalizing |
 | Search results look stale | Run `npm run index`; check the document actually changed |
 | Every result scores ~0.8 | Normal for this model; compare scores relative to each other |
 | Scores differ in the last digits across machines | Floating-point summation order; never compare scores for exact equality |

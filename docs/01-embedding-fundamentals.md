@@ -14,7 +14,7 @@ _Architecture-specific_ describe the latter.
 
 A support engineer searches the runbook for _"my API calls get rejected once I hammer the
 endpoint"_. The relevant page says _"A token bucket … responds with HTTP 429 and a
-Retry-After header."_ The two texts share **no words at all**
+Retry-After header."_ The two texts share **no content words** (only "the")
 ([data/experiments/retrieval-queries.json](../data/experiments/retrieval-queries.json), query `q5`).
 
 Every exact-matching technique (string equality, `LIKE '%…%'`, keyword search) compares

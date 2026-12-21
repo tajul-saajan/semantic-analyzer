@@ -24,17 +24,19 @@ relevant to a user. Several experiments below exist to show exactly that gap.
 
 - **Model:** `Xenova/multilingual-e5-small` @ `761b726dd3`, fp32 weights, mean pooling, 384 dimensions ([src/model.ts](../src/model.ts)).
 - **Runtime:** Node v22.14.0, transformers.js 4.3.2, CPU only, Apple M4 Pro.
-- **Code version:** results generated at commit `74f201f` with no uncommitted changes to code, inputs
+- **Code version:** results generated at commit `fb66f40` with no uncommitted changes to code, inputs
   or dependencies (recorded in every `results/*.json` under `environment.git`).
 - **Prefixes:** `query: ` on both texts for pair comparisons; `query: ` for queries and `passage: `
   for documents in retrieval ([03 §3.3](03-embedding-models.md#33-tokenization-encoding-contextualisation-aggregation)).
 - **Similarity:** cosine unless stated otherwise.
-- **Reproduce everything:** `npm run experiments` (about two minutes once the model is downloaded).
+- **Reproduce everything:** `npm run experiments` (under a minute once the model is downloaded).
 
-**Determinism [Measured].** All experiments were run twice, at commits `e9a7c23` and `74f201f`.
-Every similarity score in Experiments 1–7 was identical in both runs; only timestamps and latencies
-changed. Scores are a deterministic function of model, settings, input text and (slightly) hardware
-([02 §2.11](02-vector-mathematics.md#211-numerical-precision-and-edge-cases)).
+**Determinism [Measured].** The experiments were run at three different commits (`e9a7c23`,
+`74f201f`, `fb66f40`) and once more from a fresh clone of the repository. Every similarity score
+and rank in Experiments 1–7 was identical every time; only timestamps and latencies
+changed. Scores are a deterministic function of model, settings, input text, and (possibly in the
+last digits) hardware and library build ([02 §2.11](02-vector-mathematics.md#211-numerical-precision-and-edge-cases)).
+All runs were on one machine, so cross-machine reproducibility is expected but untested.
 
 **On sample size.** Each experiment uses a handful of hand-written inputs: 10 pairs, 8 queries, one
 diluted document. That is enough to _demonstrate_ a behaviour and to falsify a confident universal
@@ -42,8 +44,8 @@ claim, and **not** enough to estimate how often the behaviour occurs. Read every
 model did this on this input".
 
 **Hypotheses below** are what the theory in docs 01–03 predicts. In the interest of honesty: they
-were written down _after_ the runs. The learner's own predictions, recorded _before_ the runs, are
-shown under Experiment 1.
+were written down _after_ the runs. The learner's own predictions are shown under Experiment 1, with
+a note on when they were recorded.
 
 ---
 
@@ -79,12 +81,16 @@ and Euclidean distance computed on raw and normalized vectors.
 | 9 | Related concepts | PostgreSQL | MySQL | 8/6 | 0.8771 |
 | 10 | Unrelated concepts | PostgreSQL | Elephant | 8/8 | 0.8111 |
 
-**Predictions recorded before the run** ([experiments/predictions.md](../experiments/predictions.md), commit `8105fa2`):
+**The learner's predictions** ([experiments/predictions.md](../experiments/predictions.md)). These were
+written before the learner saw any results. They were committed (`8105fa2`) after the results files had
+been committed (`73efc83`) but before the results were opened or shown, so the commit history alone does
+not prove the order; the file's own timestamp and the session record do.
 
 | Question | Predicted | Measured |
 |---|---|---|
-| Cosine of two unrelated texts | 0 | lowest pair 0.8111; lowest score anywhere ~0.76 |
-| Is the full −1…1 range used? | yes | no: every score in every experiment was ≥ 0.76 |
+| Cosine of two unrelated texts | 0 | lowest pair 0.8111; lowest score anywhere 0.7599 |
+| Is the full −1…1 range used, or do scores cluster? | "range" (the full range) | clustered: every score in every experiment was ≥ 0.7599 |
+| Related concepts | between 0 and 1 | 0.8771 ✓ |
 | Negation | close to −1 | 0.9598 (3rd most similar) |
 | Antonyms | −1 | 0.9545 (4th) |
 | Paraphrasing | close to 1, 2nd | 0.8950 (7th) |
@@ -93,7 +99,8 @@ and Euclidean distance computed on raw and normalized vectors.
 | Most "wrong" pair | ambiguity | ambiguity scored mid-table (0.8992) |
 
 These predictions are the most common mental model of embeddings: similarity is a 0-to-1 measure
-of meaning, and opposites are negative. The results contradict it on every point except identity.
+of meaning, and opposites are negative. The results contradict it on every point except identity
+and the (loosely specified) related-concepts range.
 That mismatch is the single most important lesson of this repository.
 
 **Observations [Measured].**
@@ -101,22 +108,25 @@ That mismatch is the single most important lesson of this repository.
    identifiers" is 0.165 wide.
 2. Pairs that _mean opposite things_ (negation, antonyms) score higher than pairs that _mean the
    same thing_ (paraphrase, translation).
-3. `ERR_AUTH_401` and `ERR_AUTH_403` differ in one of twelve tokens (`1` vs `3`); the negation pair
-   differs by one inserted token (`not`), plus `Allow` vs `allow` tokenizing differently.
+3. `ERR_AUTH_401` and `ERR_AUTH_403` differ in one of twelve tokens (`1` vs `3`). The negation pair
+   (12 vs 13 tokens) differs by two inserted tokens (`Do`, `not`) and by `Allow` being split as
+   `A|llow` while `allow` is one token; the remaining tokens (`exp i red to kens` plus the prefix and
+   special tokens) are shared.
 4. The Bengali translation (0.9007) scores slightly above the English paraphrase (0.8950).
 
 **Possible explanations [Interpretation].**
 - _High floor:_ the low training temperature (model card) means unrelated texts are never pushed
   towards 0 ([03 §3.8](03-embedding-models.md#38-model-specific-similarity-distributions)).
 - _Negation, antonyms, identifiers:_ mean pooling averages mostly shared tokens, so one differing
-  token moves the average little. Training pairs rarely reward separating "allow" from "do not
-  allow" or "401" from "403", so nothing teaches the model to amplify that one token.
-- _Paraphrase scoring lower:_ "Reduce database latency" and "Make SQL queries faster" share **no**
-  tokens; all their similarity has to come from learned meaning, while the negation pair gets
-  most of its similarity from shared surface form.
+  token moves the average little. Plausibly, few training pairs reward separating "allow" from
+  "do not allow" or "401" from "403", so little teaches the model to amplify that one token (the
+  training data was not inspected here).
+- _Paraphrase scoring lower:_ apart from the shared prefix and special tokens, "Reduce database
+  latency" and "Make SQL queries faster" share **no** tokens; their similarity has to come from
+  learned meaning, while the negation pair gets much of its similarity from shared surface form.
 
 **Alternative explanations [Hypothesis].**
-- The shared `query: ` prefix and `<s>`/`</s>` tokens (5 of 7–8 tokens in the one-word inputs) may
+- The shared `query: ` prefix and `<s>`/`</s>` tokens (5 of 6–8 tokens in the one-word inputs) may
   inflate all scores for short texts. Testable: compare scores with and without the prefix, or on
   longer inputs.
 - The pair ordering among ranks 5–9 (0.877–0.901) could change with another model, another
@@ -162,7 +172,7 @@ to cosine. Euclidean distance changes, and becomes `√(2 − 2 cos)`
 | `|dot − cos|` on unit vectors, worst pair | | 1.55 × 10⁻¹⁵ |
 
 **Observations [Measured].** Every theoretical prediction held. Raw vectors are not unit length:
-this model's mean-pooled outputs have length ≈ 4.5–4.75, which is why raw dot products are ~17–21.
+this model's mean-pooled outputs have length ≈ 4.46–4.75, which is why raw dot products are ~17–21.
 
 **Explanation [Theory].** Exactly the algebra in [02](02-vector-mathematics.md). The residuals are
 float64 rounding.
@@ -233,8 +243,8 @@ to the average, so similarity falls as filler grows. Beyond 512 tokens, text is 
 relevant content placed after the limit is lost completely.
 
 **Setup.** Query _"How does a circuit breaker protect a system from a failing dependency?"_ against
-the `circuit-breaker` document with 0, 1, 2, 4, 8 and 16 unrelated sentences (cooking, travel,
-gardening) appended. Then the document combined with 4 repetitions of all 16 filler sentences
+the `circuit-breaker` document with 0, 1, 2, 4, 8 and 16 unrelated everyday sentences (cooking,
+gardening, travel, museums, music, sport, pets) appended. Then the document combined with 4 repetitions of all 16 filler sentences
 (about 860 filler tokens), placed before or after it. Rank = position among the 14 corpus documents
 with this variant replacing the original.
 **Controlled variables:** query, relevant text, filler order and content.
@@ -322,10 +332,13 @@ deadlocks + rate-limiting merge ranked 2nd for both its topics, and 2nd for the 
 neither of its parts is about.
 
 **Possible explanations [Interpretation].** Averaging places a merged document "between" topics, close
-enough to each to rank high in a small corpus. The JWT query's wording ("without looking up a
-session") overlaps more with `horizontal-scaling` ("Session data must then live outside the
-instances…") than with the JWT document. That is a retrieval failure caused by the _query_, which
-mixed-topic documents then compound.
+enough to each to rank high in a small corpus.
+
+**The JWT query [Hypothesis].** The JWT query failed even against the single-topic original (rank 4),
+so this is a retrieval failure the mixed-topic documents did not cause. One possible reason is the
+query's framing around sessions ("without looking up a session"), which `horizontal-scaling` discusses
+("Session data must then live outside the instances…"). Word overlap does not support this simply: the
+JWT document shares as many words with the query. The cause is untested.
 
 **Alternative explanation [Hypothesis].** The deadlocks + rate-limiting merge may rank high for many
 queries simply because its parts (`deadlocks`) already sit near the centre of this corpus. Note
@@ -370,7 +383,7 @@ Ties are reported, not broken.
 
 **Observations [Measured].** Keyword matching: 6/6 identifiers correct, both reworded queries
 failed (one matched the wrong document by a shared word, one matched nothing). Semantic search:
-5/6 identifiers and 1/2 reworded queries correct, always by narrow margins (≤ 0.035).
+5/6 identifiers and 1/2 reworded queries correct, always by narrow margins (at most 0.0352).
 
 **Possible explanations [Interpretation].** For identifiers, everything that distinguishes the
 right document is one or two tokens inside a mostly shared string ([03 §3.3](03-embedding-models.md#33-tokenization-encoding-contextualisation-aggregation)).
@@ -391,7 +404,7 @@ retrieval ([05 §5.13](05-semantic-search.md#513-choosing-exact-semantic-or-hybr
 ## Experiment 7: retrieval without shared words
 
 **Research question.** Does semantic search rank the intended document highly when the query shares
-no words with it?
+no content words with it?
 
 **Hypothesis [Theory].** Semantic search can bridge vocabulary gaps (its main advantage over lexical
 search), so the intended document should usually rank near the top, though not always first.
@@ -426,8 +439,9 @@ ranked it first only twice, and the winning margins were often in the third or f
 **Possible explanations [Interpretation].** The corpus is 14 documents from one domain (backend
 engineering), so all documents are fairly close to all queries and small differences decide.
 `retries-backoff` beating `rate-limiting` (q5) and `circuit-breaker` (q6) is semantically
-understandable: all three are about failing calls. The model sees topic, not the precise mechanism
-asked about.
+understandable: all three are about failing calls. In these two cases the model matched the general
+topic rather than the precise mechanism asked about; two queries are not enough to say how often
+that happens.
 
 **Alternative explanations [Hypothesis].** The queries are informal and indirect by design; a more
 direct phrasing would likely rank better. A larger model might separate close topics better.
@@ -456,42 +470,53 @@ and 14 after 3 warm-up runs. Similarity: each operation timed **in its own fresh
 10,000 calls × 5 repeats.
 **Reproduce:** `npm run exp:latency` → [results/08-latency.md](../results/08-latency.md).
 
-**Results [Measured]** (medians; min–max in the results file):
+**Results [Measured]** (medians of the committed run; min–max in the results file):
 
 | Stage | Time |
 |---|---|
-| First-ever run: download + load (Phase 2 smoke test, one observation) | ~213 s |
-| Import transformers.js | 157 ms |
-| Load model (cold start, from disk) | 795 ms |
+| Import transformers.js | 163 ms |
+| Load model (cold start, from disk) | 820 ms (first of the 5 processes: 959 ms) |
 | First inference, one short text | 3.7 ms |
-| Warm inference, 1 text | 4.1 ms |
+| Warm inference, 1 text | 4.2 ms |
 | Warm inference, 8 texts | 22.8 ms (2.8 ms per text) |
-| Warm inference, 14 texts | 38.6 ms (2.8 ms per text) |
-| Cosine, raw vectors | 1.38 µs |
-| Dot product, normalized vectors | 0.55 µs |
-| Euclidean distance | 0.54 µs |
-| Brute-force top-3 over 14 documents | 19.7 µs |
+| Warm inference, 14 texts | 41.2 ms (2.9 ms per text) |
+| Cosine, raw vectors | 1.35 µs |
+| Dot product, normalized vectors | 0.56 µs |
+| Euclidean distance | 0.55 µs |
+| Brute-force top-3 over 14 documents | 19.5 µs |
+
+One further observation, made once during development and not part of `results/`: the very first
+run, which downloaded the model (~470 MB) before loading it, took about 213 s.
 
 **Observations [Measured].**
 1. Cold start is dominated by loading weights (~0.8 s), not by the first inference.
-2. Batching cut per-text cost by about a third (4.1 → 2.8 ms).
-3. One query embedding (≈4 ms) costs about as much as 7,500 dot products (at 0.55 µs each).
-4. Cosine costs ≈2.5× a dot product: three passes vs one ([02 §2.10](02-vector-mathematics.md#210-computational-complexity)).
+2. Batching cut per-text cost by about a third (4.2 → 2.8–2.9 ms).
+3. One query embedding (≈4 ms) costs about as much as 7,500 dot products (at ≈0.56 µs each).
+4. Cosine costs ≈2.4× a dot product. Counting passes over the data, including input validation,
+   predicts ≈2.3× (7 passes vs 3; [02 §2.10](02-vector-mathematics.md#210-computational-complexity)).
+
+**Run-to-run variability [Measured].** This experiment was run several times while the repository
+was being developed. The median model-load time ranged from **795 ms to 1,347 ms** across runs;
+inference and similarity timings were far more stable (within about 10%). The machine was busy with
+other work during the slow runs (load average ≈ 18 just afterwards). Whether the first process of a
+run is slower, because later ones find the model file in the operating system's cache, was
+**inconclusive**: in two of the last three runs the first process was the slowest, in the other it
+was the fastest. Treat single latency numbers as indicative only.
 
 **A measurement error found and fixed.** The first run timed all similarity operations in one
 process and reported dot product as twice as slow as Euclidean distance, which contradicts the
-arithmetic. Investigation showed two separate artefacts:
+arithmetic. Investigation (one-off measurements, not in `results/`) showed two separate artefacts:
 - V8 optimised the shared timing loop for whichever function was measured first and slowed down
   for later ones (first-measured ≈ 0.52 µs, later ≈ 1.17 µs, regardless of the operation).
-- `normalize` produced "holey" arrays, making dot products on normalized vectors 2.3× slower
+- `normalize` produced "holey" arrays, making dot products on normalized vectors about 2.2× slower
   (1.20 vs 0.54 µs when isolated).
 
-Both were fixed (commits `ee0cc93`, `74f201f`); the numbers above are from the corrected run.
+Both were fixed (commits `ee0cc93`, `74f201f`); the numbers above are from a corrected run.
 **Lesson:** micro-benchmarks measure the benchmark harness as much as the code. When a result
 contradicts simple arithmetic, suspect the measurement first.
 
-**Limitations.** One machine (Apple M4 Pro, CPU only), short texts. Inference cost grows with input
-length; these numbers are for texts of about 10–60 tokens.
+**Limitations.** One machine (Apple M4 Pro, CPU only), sometimes under heavy background load; short
+texts. Inference cost grows with input length; these numbers are for texts of about 10–60 tokens.
 
 **Engineering implications.** Load the model once per process and keep it warm; batch at indexing
 time; for small corpora the similarity search is negligible next to embedding the query
@@ -503,7 +528,7 @@ time; for small corpora the similarity search is negligible next to embedding th
 
 | Finding | Evidence | Kind |
 |---|---|---|
-| Scores for this model lie in roughly 0.76–1.0; "unrelated" is ~0.8, not 0 | Exp 1, 7 | Measured |
+| Every score measured for this model lay between 0.7599 and 1.0; "unrelated" is ~0.8, not 0 | Exp 1, 7 | Measured |
 | Negation and antonyms score as near-duplicates | Exp 1 | Measured (one pair each) |
 | Near-identical identifiers are near-identical vectors; 403 retrieved 401 | Exp 1, 6 | Measured |
 | Cross-lingual matching (English ↔ Bengali) worked for one sentence | Exp 1 | Measured (one pair) |

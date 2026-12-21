@@ -232,21 +232,26 @@ to its cosine ranking (Kendall's τ 0.52–0.76), and the two documents with the
 
 For vectors of dimension `d`:
 
-| Operation | Passes over the data | Time | Extra space |
-|---|---|---|---|
-| `dot` | 1 | O(d) | O(1) |
-| `l2Norm` | 1 | O(d) | O(1) |
-| `euclideanDistance` | 1 | O(d) | O(1) |
-| `cosineSimilarity` (as implemented: dot + two norms) | 3 | O(d) | O(1) |
-| `normalize` | 2 (norm, then divide) | O(d) | O(d), the new vector |
+| Operation | Arithmetic passes | Passes as implemented (incl. validation) | Time | Extra space |
+|---|---|---|---|---|
+| `dot` | 1 | 3 (check a, check b, multiply-add) | O(d) | O(1) |
+| `l2Norm` | 1 | 2 (check, sum of squares) | O(d) | O(1) |
+| `euclideanDistance` | 1 | 3 | O(d) | O(1) |
+| `cosineSimilarity` (dot + two norms) | 3 | 7 | O(d) | O(1) |
+| `normalize` | 2 (norm, then divide) | 3 | O(d) | O(d), the new vector |
+
+Every function first checks its inputs (`assertValid` loops over each vector looking for
+non-finite values), so the implementation makes more passes than the arithmetic needs. That is a
+deliberate trade of speed for safety ([§2.11](#211-numerical-precision-and-edge-cases)); a
+production library would validate once at the boundary, not on every call.
 
 Searching `N` documents by brute force costs `N` similarity computations, O(N·d), plus sorting
 (see [05 §5.9](05-semantic-search.md#59-time-and-space-complexity)).
 
-**Measured (Experiment 8, d = 384, one process per operation):** dot product ≈ 0.55 µs,
-Euclidean ≈ 0.54 µs, cosine ≈ 1.38 µs per call ([results/08-latency.md](../results/08-latency.md)).
-Cosine's three passes cost about 2.5× one pass, close to what the table predicts. Normalizing
-once at index time and then using the dot product is the standard optimisation.
+**Measured (Experiment 8, d = 384, one process per operation):** dot product and Euclidean
+distance ≈ 0.55 µs, cosine ≈ 1.35 µs per call ([results/08-latency.md](../results/08-latency.md)).
+The pass counts predict cosine ≈ 7/3 ≈ 2.3× a dot product; measured ≈ 2.4×. Normalizing once at
+index time and then using the dot product is the standard optimisation.
 
 ## 2.11 Numerical precision and edge cases
 
@@ -261,6 +266,7 @@ arithmetic in `src/vector.ts` happens in **float64** (about 16 digits).
 | `NaN` / `±Infinity` in input | One NaN makes every result NaN, and NaN compares false with everything, silently corrupting a sort | throws `NON_FINITE_VALUE` |
 | Zero vector in cosine or normalize | Division by zero | throws `ZERO_VECTOR` |
 | Overflow (`(1e200)² = Infinity`) | Finite inputs, infinite result | throws `NUMERIC_OVERFLOW` |
+| Underflow (`(1e-200)² = 0`) | A non-zero vector's length rounds to 0 and would be mistaken for the zero vector | throws `NUMERIC_UNDERFLOW` |
 | Cosine of parallel vectors | Rounding can yield `1.0000000000000002` | result clamped to [−1, 1] |
 
 Why throw rather than return `0` or `NaN`? Because **a silently wrong similarity score produces a
@@ -290,7 +296,8 @@ Two further precision facts worth knowing:
 
 An implementation detail with a measured effect: `normalize` builds its result with `Array.map`.
 An earlier version pre-sized the array (`new Array(n)`) and filled it. In V8 that creates a
-"holey" array, and later dot products on it measured about **2.3× slower** (1.20 µs vs 0.54 µs).
+"holey" array, and later dot products on it measured about **2.2× slower** (1.20 µs vs 0.54 µs,
+a one-off measurement during development, not in `results/`).
 Fast enough either way for 14 documents, but a reminder that micro-level choices show up in
 micro-benchmarks ([04 – Experiment 8](04-experiments-and-findings.md#experiment-8-latency)).
 

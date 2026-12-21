@@ -5,9 +5,9 @@ written in TypeScript on Node.js with a local, free, multilingual embedding mode
 
 The implementation is deliberately small (about 500 lines in `src/`, plus command-line and
 experiment scripts; no vector database, no framework) so it can be read completely. The documentation is the main deliverable: it explains not only how embeddings
-work, but why, where they fail, and what that means for engineering decisions. Every claim about
-model behaviour is backed by a reproducible experiment whose raw results are committed in
-[results/](results/).
+work, but why, where they fail, and what that means for engineering decisions. Claims about
+model behaviour are backed by reproducible experiments whose raw results are committed in
+[results/](results/); the few one-off measurements taken during development are labelled as such.
 
 ## Objectives
 
@@ -35,7 +35,7 @@ and [docs/08](docs/08-cheat-sheet.md) as a reference.
 
 ```bash
 npm install
-npm test                                   # 82 unit tests, no model needed (~1 s)
+npm test                                   # 89 unit tests, no model needed (~1 s)
 npm run compare -- "Reduce database latency" "Make SQL queries faster"
 ```
 
@@ -45,7 +45,7 @@ about 3.5 minutes on the development machine; afterwards the model loads in unde
 ```bash
 npm run index                              # embed the 14 documents (cached afterwards)
 npm run search -- "my API calls get rejected once I hammer the endpoint" --k 5
-npm run experiments                        # all eight experiments → results/ (~2 minutes)
+npm run experiments                        # all eight experiments → results/ (under a minute)
 ```
 
 ## Learning path
@@ -65,14 +65,14 @@ Read in order. Each document assumes the previous ones.
 
 **Recommended:** before reading doc 4, fill in your own copy of
 [experiments/predictions.md](experiments/predictions.md). Being wrong about the results is the
-fastest way to fix your mental model. The author's predictions, and how they compared, are in
-[doc 4, Experiment 1](docs/04-experiments-and-findings.md#experiment-1-controlled-pairs).
+fastest way to fix your mental model. The learner's predictions for this repository, and how they
+compared, are in [doc 4, Experiment 1](docs/04-experiments-and-findings.md#experiment-1-controlled-pairs).
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `npm test` | Unit tests: vector maths, ranking, cache invalidation, keyword baseline, timing |
+| `npm test` | Unit tests: vector maths, ranking, cache invalidation, indexing path, keyword baseline, timing |
 | `npm run test:integration` | Tests against the real model: dimensions, determinism, prefixes, truncation |
 | `npm run typecheck` | TypeScript type check |
 | `npm run compare -- "A" "B"` | Model, dimensions, token counts, magnitudes, cosine, dot, Euclidean (raw and normalized), load/inference/similarity latency |

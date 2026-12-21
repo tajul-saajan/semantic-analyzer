@@ -51,8 +51,9 @@ In this repository the steps up to G happen inside `extractor(inputs, { pooling:
 
 **Tokenization** splits text into subword tokens and maps them to integer IDs
 ([01 §1.8](01-embedding-fundamentals.md#18-tokenization-in-one-page)). This model uses
-XLM-RoBERTa's SentencePiece tokenizer with a 250,037-entry vocabulary shared across about 100
-languages. Special tokens `<s>` and `</s>` mark the start and end. Measured examples:
+XLM-RoBERTa's SentencePiece tokenizer with a vocabulary of 250,002 entries (in `tokenizer.json`)
+shared across about 100 languages. (The model's embedding table has 250,037 rows, slightly more
+than the tokenizer uses.) Special tokens `<s>` and `</s>` mark the start and end. Measured examples:
 
 | Input (with prefix) | Tokens | Count |
 |---|---|---|
@@ -208,7 +209,11 @@ The same applies, more subtly, to **the same model with different settings**: a 
 pooling, precision (fp32 vs int8) or revision produces different vectors. Mixing them in one index
 corrupts rankings _silently_: the dimensions match, so nothing errors.
 
-That is why the cache key includes model id, revision, precision, pooling and prefix
+The inference library matters too: it does the tokenization, the forward pass and the pooling, so
+an upgrade can change vectors.
+
+That is why the cache key includes model id, revision, precision, pooling, prefix and the
+transformers.js version
 ([src/cache.ts](../src/cache.ts) `cacheKey`, tested in [test/unit/cache.test.ts](../test/unit/cache.test.ts)).
 
 ## 3.10 Model versioning and re-embedding
@@ -218,8 +223,8 @@ convert old vectors; you must re-embed every document with the new model. Implic
 
 - **Pin exact versions.** This repository pins a commit hash (`MODEL.revision`), not a branch name.
 - **Store model identity with vectors.** Otherwise you cannot tell which vectors are stale.
-- **Budget re-embedding.** At 2.8 ms per text in batches (Experiment 8, this laptop), one million
-  short documents is about 47 minutes of single-machine compute, before any storage or indexing
+- **Budget re-embedding.** At about 2.8–2.9 ms per text in batches (Experiment 8, this laptop), one
+  million short documents is about 47–48 minutes of single-machine compute, before any storage or indexing
   work. That is an extrapolation from 14 documents; measure at your own scale.
 - **Migrate with a dual index.** Build the new index alongside the old, compare retrieval quality,
   then switch ([06 §6.11](06-engineering-implications.md#611-embedding-model-migration)).

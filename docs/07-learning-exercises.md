@@ -76,7 +76,7 @@ _Experiments, debugging and implementation modifications. Docs 03–05. Run comm
 
 ### Debugging scenarios
 
-- **I6.** A teammate's semantic search returns the same two long documents at the top for almost every query. What is the most likely cause? How would you confirm it?
+- **I6.** A teammate's semantic search returns the same two documents at the top for almost every query, whatever the topic. What is the most likely cause? How would you confirm it?
 - **I7.** A team switched its embedding weights from fp32 to int8 to save memory. Search quality dropped sharply for documents indexed _before_ the switch, and is fine for new ones. Explain. Why would this repository not have this problem?
 - **I8.** Users report that a design document never shows up for questions about its "Decision" section, which is at the end of a 3,000-word document. Diagnose using what Experiment 4 showed, and describe how you would detect this automatically.
 - **I9.** The same query returns results in a different order on two runs against an unchanged index. List possible causes in a brute-force system and in an ANN-based one.
@@ -154,7 +154,7 @@ You have understood the material if you can answer these without looking:
 - **B14.** `200,000 × 768 × 4 = 614,400,000` bytes ≈ 614 MB (≈ 586 MiB).
 - **B15.** The zero vector has no direction; dividing by its length (0) is undefined. Returning `[0,0,0]` would silently produce a vector that later breaks cosine similarity or ranks arbitrarily. [02 §2.11](02-vector-mathematics.md#211-numerical-precision-and-edge-cases).
 - **B16.** False. Cosine is the cosine of an angle, not a percentage, and its distribution is model-specific: for this model, unrelated texts score ~0.8.
-- **B17.** False for this model and generally for text embeddings: negation and antonyms scored 0.96 and 0.95 (Exp 1).
+- **B17.** False for this model: negation and antonyms scored 0.96 and 0.95 (Exp 1). Other models may separate them more, but negative scores for opposites should not be expected without measuring; training rewards relatedness, and opposites are highly related.
 - **B18.** False for this model (0.81 for PostgreSQL/Elephant; lowest seen ~0.76). True-ish for some other models. Always measure.
 - **B19.** False. Each model has its own arbitrary space. [03 §3.9](03-embedding-models.md#39-vectors-from-different-models-are-not-comparable).
 - **B20.** False. Cosine ignores length, so it is unchanged (Exp 2). Normalization changes the _dot product_ and _Euclidean_ rankings, making them agree with cosine.
@@ -170,7 +170,7 @@ given: the result you measure is the answer. What to look for:
 - **I3.** Raw dot product favours long vectors (Exp 3), so `deadlocks` and `caching` may rise. The default is cosine; `dot` here uses the raw, unnormalized vectors.
 - **I4.** After the edit, first run: 13 hits, 1 miss; second run: 14 hits, 0 misses. After restoring: 13 hits, 1 miss, because the old vector was pruned when the edited version was indexed (`pruneCache`), so restoring the text means re-embedding it. These numbers follow from the code, not from the model.
 - **I5.** If the floor is partly caused by shared prefix tokens, removing them lowers short-input scores, especially for one-word pairs. If it comes from training alone, scores change little. Either result is informative; note that E5 without prefixes is off-distribution, which is itself a confound.
-- **I6.** Raw dot product on unnormalized vectors: long vectors win regardless of direction. Confirm by printing vector norms and comparing the ranking with cosine. Exp 3 shows the pattern.
+- **I6.** Most likely raw dot product on unnormalized vectors: documents with the longest _vectors_ win regardless of direction. (Whether vector length tracks text length is untested here; [04 open question 4](04-experiments-and-findings.md#open-questions).) Confirm by printing vector norms and comparing the ranking with cosine. Exp 3 shows the pattern. A "hub" effect is the alternative to rule out (A7).
 - **I7.** Old vectors were computed with fp32 weights, new query vectors with int8. Slightly different spaces, mixed in one index. This repository includes `dtype` in the cache key, so changing it re-embeds everything ([src/cache.ts](../src/cache.ts)).
 - **I8.** Truncation at 512 tokens: the end of the document is never embedded (Exp 4, "long filler, then relevant text" scored exactly like filler alone). Detect by checking `tokenCounts` / `truncated` at indexing time; fix by chunking.
 - **I9.** Brute force: unstable sort on tied scores (this repository breaks ties by id), floating-point differences across hardware or libraries, a silently rebuilt index with different settings. ANN: approximate search can visit different candidates with different parameters or after index updates; some implementations use randomised construction.
@@ -183,7 +183,7 @@ given: the result you measure is the answer. What to look for:
 
 There is no single right answer; good answers name assumptions and tradeoffs explicitly.
 
-- **A1.** RRF score: `Σ 1/(60 + rank)`. Exact identifiers should now win through the keyword list; zero-overlap queries keep their semantic rank because the keyword list contributes nothing useful. Eight queries per set cannot show a statistically meaningful difference.
+- **A1.** RRF score: `Σ 1/(60 + rank)` over the lists a document appears in. Watch two traps in this repository. (1) `rankByKeyword` ranks _every_ document, including those scoring 0, ordered by id; feed those into RRF and `ERR_AUTH_401` gets keyword rank 2 for the query `ERR_AUTH_403`, its fused score ties exactly with 403's (1/61 + 1/62 both ways), and the id tie-break hands the win back to 401. Drop zero-score documents from the keyword list. (2) In Experiment 7, five of eight queries keyword-match _other_ documents through incidental words, so fusion can push those above the intended document. Hybrid is not automatically better; measure. Eight queries per set cannot show a statistically meaningful difference.
 - **A2.** Candidates: the chunk containing "not" was diluted or truncated (Exp 4); negated and positive statements embed as near-duplicates (Exp 1), so a different, positive statement ranked first; top-K too small (Exp 7); prompt did not tell the LLM to quote the source; no verification step. Mitigations: chunking, hybrid retrieval, re-ranking, citations, answer verification against the source text.
 - **A3.** Consider: function-level chunks with path and symbol metadata; grep and LSP for names; semantic search for conceptual questions; incremental re-index per commit keyed by content hash; retrieve 20–50 candidates, re-rank, fit to budget. Reference §6.1–6.5 and §6.9 of doc 06.
 - **A4.** Storage: 5M × 384 × 4 B ≈ 7.7 GB → 5M × 1024 × 4 B ≈ 20.5 GB (vectors only). Dual index, re-embed in the background, evaluate on a labelled query set with per-language slices, switch reads behind a flag, keep the old index until the new one is proven. [06 §6.11](06-engineering-implications.md#611-embedding-model-migration).
@@ -196,7 +196,7 @@ There is no single right answer; good answers name assumptions and tradeoffs exp
 - **S1.** For unit vectors, `dot = cos` and `‖â − b̂‖² = 2 − 2 cos`; distance is a strictly decreasing function of cosine. [02 §2.9](02-vector-mathematics.md#29-why-all-three-metrics-rank-identically-for-unit-vectors).
 - **S2.** Negation (allow / do not allow, 0.96), exact identifiers (401/403, 0.98), content beyond the input limit (Exp 4). Also antonyms and minority content in long texts.
 - **S3.** Model-specific score distributions; query-dependent score levels; scores change with text length and form; confident-looking wrong results. [06 §6.14](06-engineering-implications.md#614-why-universal-similarity-thresholds-are-unreliable).
-- **S4.** Text, prefix (role), model id, revision, weight precision, pooling: anything that changes the vector. [05 §5.5](05-semantic-search.md#55-embedding-caching-and-invalidation).
+- **S4.** Text, prefix (role), model id, revision, weight precision, pooling, inference library version: anything that changes the vector. [05 §5.5](05-semantic-search.md#55-embedding-caching-and-invalidation).
 - **S5.** Brute force when the corpus is small or moderate and latency allows, because it is exact and simple; ANN or a vector database when scale or latency demands it. [06 §6.8](06-engineering-implications.md#68-search-latency-and-scalability).
 - **S6.** Indexing: `buildIndex` → `cacheKey` → `embedWithCache` → `embed(…, 'passage')` → `writeCache`/`pruneCache`. Query: `embed([query], 'query')` → `rankDocuments`. [05 §5.4](05-semantic-search.md#54-indexing-time-versus-query-time-operations).
 - **S7.** Whenever the question contains or concerns an exact name: definitions, references, callers, usages, error codes. [06 §6.4](06-engineering-implications.md#64-exact-symbol-search-ast-analysis-and-language-servers-versus-semantic-search).

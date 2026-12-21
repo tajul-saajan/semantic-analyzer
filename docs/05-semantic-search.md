@@ -38,7 +38,7 @@ and semantic search differ in the proxy.
 ### Why exact keyword matching can miss relevant information
 
 The **vocabulary mismatch problem:** people describe the same thing with different words. In
-Experiment 7, eight queries were written to share no words with their intended documents, and
+Experiment 7, eight queries were written to share no content words with their intended documents, and
 keyword matching scored every intended document 0. Semantic search placed it in the top 3 for six of
 the eight ([04 – Experiment 7](04-experiments-and-findings.md#experiment-7-retrieval-without-shared-words)).
 
@@ -110,12 +110,13 @@ hard question in any cache is **when an entry becomes wrong**. A stored vector i
 
 - the **exact text** it was computed from;
 - the **exact model**: id, revision, weight precision (dtype) and pooling;
+- the **inference library version** (transformers.js), which performs tokenization and pooling;
 - the **exact prefix** (role) used.
 
 The cache key is a SHA-256 hash of all of them together ([src/cache.ts](../src/cache.ts) `cacheKey`):
 
 ```ts
-sha256(JSON.stringify({ model: { id, revision, dtype, pooling }, prefix, text }))
+sha256(JSON.stringify({ model: { id, revision, dtype, pooling, library }, prefix, text }))
 ```
 
 This is **content addressing**: the key _is_ a fingerprint of everything that determines the value.
@@ -129,7 +130,10 @@ Consequences:
   (`pruneCache`).
 
 Tested without the model, using a fake embedder, in [test/unit/cache.test.ts](../test/unit/cache.test.ts):
-text change, prefix change, model id/revision/dtype/pooling change, partial re-embedding and pruning.
+text change, prefix change, model id/revision/dtype/pooling/library-version change, partial
+re-embedding and pruning. The whole indexing path (`buildIndex` reading documents, embedding misses,
+writing and pruning the cache file) is tested the same way in
+[test/unit/document-index.test.ts](../test/unit/document-index.test.ts).
 
 **Deliberately not handled** (fine for a learning repository, not for production): concurrent
 writers, partial writes on crash (a corrupt file is treated as empty and rebuilt), and storage
@@ -196,7 +200,7 @@ For `N` documents with `d`-dimensional vectors and top-`K` retrieval:
 
 **Extrapolation** (arithmetic from the measured per-operation costs, not measured at scale): at one
 million documents, float32 storage is 1.5 GB, and scoring one query with the dot product on
-normalized vectors (0.55 µs) takes about 0.55 s on a single core of this laptop, before the sort.
+normalized vectors (≈0.56 µs) takes about 0.56 s on a single core of this laptop, before the sort.
 That is the point where brute force stops being enough for interactive search, and where §5.12
 begins.
 

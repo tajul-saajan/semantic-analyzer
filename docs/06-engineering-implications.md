@@ -101,7 +101,7 @@ material. Retrieval that returns ten mediocre chunks can produce a _worse_ answe
 
 ## 6.6 Embedding generation costs
 
-Measured on one laptop CPU (Exp 8): ~2.8 ms per short text in batches, after a ~0.8 s model load.
+Measured on one laptop CPU (Exp 8): ~2.8–2.9 ms per short text in batches, after a ~0.8 s model load.
 Back-of-envelope for **re-embedding** a repository of 50,000 functions averaging ~150 tokens
 (extrapolation; longer inputs cost more per text than the short texts measured):
 
@@ -132,9 +132,9 @@ Choices that change this by large factors:
 
 ## 6.8 Search latency and scalability
 
-Measured costs per query (Exp 8): embed the query ≈ 4 ms; score one document ≈ 0.55 µs (dot product
+Measured costs per query (Exp 8): embed the query ≈ 4 ms; score one document ≈ 0.56 µs (dot product
 on normalized vectors). So brute force is dominated by query embedding until roughly **7,500
-documents**, and adds about 0.55 s per million documents on one core.
+documents**, and adds about 0.56 s per million documents on one core.
 
 ```mermaid
 flowchart LR
