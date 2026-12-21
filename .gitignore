@@ -1,0 +1,7 @@
+prompt.txt
+node_modules
+.vscode
+# Downloaded model weights (re-downloaded on first run)
+.model-cache
+# Generated document embeddings (rebuilt by npm run index)
+.cache
