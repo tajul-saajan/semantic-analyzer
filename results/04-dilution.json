@@ -2,9 +2,9 @@
   "experiment": "04-dilution",
   "researchQuestion": "How does adding irrelevant information to a document affect its similarity to a query, and what happens beyond the model's input limit?",
   "environment": {
-    "timestamp": "2026-12-21T14:41:32.258Z",
+    "timestamp": "2026-12-21T15:16:13.743Z",
     "git": {
-      "commit": "e9a7c2338f368e00d926f5d1cf010768a285fca7",
+      "commit": "74f201fc6bfc8c77848408d56994515d249075f8",
       "uncommittedChanges": false
     },
     "model": {
