@@ -64,6 +64,7 @@ Latency
   First inference, 2 texts      ${ms(first.inferenceMs)}
   Warm inference, 2 texts       ${ms(median(warm))}  (median of ${WARM_RUNS})
   Cosine similarity, per call   ${us(timePerCall(() => cosineSimilarity(rawA, rawB)))}  (mean of ${SIMILARITY_ITERATIONS})
-  Dot product, per call         ${us(timePerCall(() => dot(unitA, unitB)))}
-  Euclidean distance, per call  ${us(timePerCall(() => euclideanDistance(rawA, rawB)))}
+
+Only cosine is timed: timing several functions in one process skews the later ones
+(see npm run exp:latency, which times each operation in its own process).
 `);

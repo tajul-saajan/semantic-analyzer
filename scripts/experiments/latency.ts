@@ -13,19 +13,20 @@
  * same machine, and read the spread (min/max), not just the median.
  */
 import { execFileSync } from 'node:child_process';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { embed, loadModel } from '../../src/embed.ts';
-import { rankDocuments } from '../../src/retrieval.ts';
-import { median, microsecondsPerCall } from '../../src/timing.ts';
+import { median } from '../../src/timing.ts';
 import type { SourceDocument } from '../../src/types/retrieval.ts';
-import { cosineSimilarity, dot, euclideanDistance, normalize } from '../../src/vector.ts';
 import { readJson, table, writeReport } from './lib.ts';
 
 const COLD_RUNS = 5;
 const WARM_RUNS = 20;
 const WARM_UP_RUNS = 3;
 const BATCH_SIZES = [1, 8, 14];
-const SIMILARITY_REPEATS = 5;
+const SIMILARITY_REPEATS = 5; // set in similarity-probe.ts; repeated here for the report
 
 const stats = (values: number[]) => ({ median: median(values), min: Math.min(...values), max: Math.max(...values), runs: values });
 const ms = (n: number) => n.toFixed(1);
@@ -55,18 +56,24 @@ for (const size of BATCH_SIZES) {
   warm.push({ batchSize: size, ...stats(runs), medianPerText: median(runs) / size });
 }
 
-// Similarity on real vectors.
+// Similarity on real vectors, each operation timed in its own fresh process (see similarity-probe.ts).
 const vectors = (await embed(documents.map((d) => d.text), 'passage')).vectors;
-const [a, b] = vectors;
-const [unitA, unitB] = [normalize(a), normalize(b)];
-const indexed = documents.map((d, i) => ({ ...d, vector: vectors[i] }));
-const repeat = (fn: () => number) => stats(Array.from({ length: SIMILARITY_REPEATS }, () => microsecondsPerCall(fn)));
-const similarity = {
-  cosineRaw: repeat(() => cosineSimilarity(a, b)),
-  dotNormalized: repeat(() => dot(unitA, unitB)),
-  euclideanRaw: repeat(() => euclideanDistance(a, b)),
-  bruteForceTop3Over14Documents: repeat(() => rankDocuments(a, indexed, 3).length),
+const workDir = await mkdtemp(join(tmpdir(), 'latency-'));
+const vectorsPath = join(workDir, 'vectors.json');
+await writeFile(vectorsPath, JSON.stringify(vectors));
+const similarityProbe = fileURLToPath(new URL('./similarity-probe.ts', import.meta.url));
+type ProbeResult = { median: number; min: number; max: number; runs: number[] };
+const timeOperation = (operation: string): ProbeResult => {
+  const output = execFileSync(process.execPath, ['--import', 'tsx', similarityProbe, operation, vectorsPath], { encoding: 'utf8' });
+  return JSON.parse(output.trim().split('\n').at(-1)!) as ProbeResult;
 };
+const similarity = {
+  cosineRaw: timeOperation('cosineRaw'),
+  dotNormalized: timeOperation('dotNormalized'),
+  euclideanRaw: timeOperation('euclideanRaw'),
+  bruteForceTop3Over14Documents: timeOperation('bruteForceTop3'),
+};
+await rm(workDir, { recursive: true });
 
 const us = (s: { median: number; min: number; max: number }) => [s.median.toFixed(2), s.min.toFixed(2), s.max.toFixed(2)];
 
@@ -96,6 +103,8 @@ await writeReport({
     ),
     '',
     `## Similarity on existing vectors (µs per call; median, min, max of ${SIMILARITY_REPEATS} repeats of 10,000 calls)`,
+    '',
+    'Each operation is timed in its own fresh process. Timing several in one process biased the results by measurement order.',
     '',
     table(
       ['Operation', 'Median µs', 'Min µs', 'Max µs'],
