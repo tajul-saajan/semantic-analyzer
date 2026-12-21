@@ -1,0 +1,24 @@
+{
+  "query": "How does a circuit breaker protect a system from a failing dependency?",
+  "relevantDocumentId": "circuit-breaker",
+  "appendCounts": [0, 1, 2, 4, 8, 16],
+  "truncationRepeats": 4,
+  "filler": [
+    "Tomatoes grow best in full sun with regular watering.",
+    "The museum opens at nine and closes at five on weekdays.",
+    "A pinch of salt brings out the sweetness in caramel.",
+    "Migrating birds can travel thousands of kilometres each autumn.",
+    "The novel follows three generations of a fishing family.",
+    "Fresh basil loses its flavour quickly once it is chopped.",
+    "The mountain trail is closed in winter because of snow.",
+    "Watercolour paint dries lighter than it looks when wet.",
+    "The orchestra rehearsed the symphony for six weeks.",
+    "Sourdough bread needs a starter that is fed every day.",
+    "The ferry crosses the bay twice each morning.",
+    "Cats often sleep for more than twelve hours a day.",
+    "The garden party was moved indoors because of the rain.",
+    "Olive trees can live for hundreds of years.",
+    "The football match ended in a draw after extra time.",
+    "Knitting a scarf takes patience and a steady rhythm."
+  ]
+}

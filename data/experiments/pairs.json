@@ -1,0 +1,12 @@
+[
+  { "category": "Identity", "a": "PostgreSQL", "b": "PostgreSQL" },
+  { "category": "Related concepts", "a": "PostgreSQL", "b": "MySQL" },
+  { "category": "Unrelated concepts", "a": "PostgreSQL", "b": "Elephant" },
+  { "category": "Paraphrasing", "a": "Reduce database latency", "b": "Make SQL queries faster" },
+  { "category": "Negation", "a": "Allow expired tokens", "b": "Do not allow expired tokens" },
+  { "category": "Antonyms", "a": "Increase memory usage", "b": "Decrease memory usage" },
+  { "category": "Exact identifiers", "a": "ERR_AUTH_401", "b": "ERR_AUTH_403" },
+  { "category": "Multilingual", "a": "Database connection failed", "b": "ডেটাবেস সংযোগ ব্যর্থ হয়েছে" },
+  { "category": "Code identifiers", "a": "calculateMonthlyRevenue", "b": "calcMthRev" },
+  { "category": "Ambiguity", "a": "Bank account", "b": "River bank" }
+]

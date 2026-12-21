@@ -1,0 +1,10 @@
+[
+  { "id": "q1", "query": "my SELECT statements crawl as the dataset grows", "relevant": "db-indexing" },
+  { "id": "q2", "query": "reuse sockets to the SQL server rather than dialing for each call", "relevant": "connection-pooling" },
+  { "id": "q3", "query": "remember answers to costly calculations so they aren't recomputed", "relevant": "caching" },
+  { "id": "q4", "query": "prevent duplicate orders when a buyer clicks the button repeatedly", "relevant": "idempotency" },
+  { "id": "q5", "query": "my API calls get rejected once I hammer the endpoint", "relevant": "rate-limiting" },
+  { "id": "q6", "query": "give up quickly on an unhealthy remote service to avoid cascading outages", "relevant": "circuit-breaker" },
+  { "id": "q7", "query": "nodes losing contact with each other and serving stale reads", "relevant": "cap-theorem" },
+  { "id": "q8", "query": "proving who a caller is with a cryptographically stamped credential", "relevant": "jwt-authentication" }
+]

@@ -1,0 +1,12 @@
+{
+  "merges": [
+    { "id": "merged:deadlocks+rate-limiting", "parts": ["deadlocks", "rate-limiting"] },
+    { "id": "merged:jwt-authentication+message-queues", "parts": ["jwt-authentication", "message-queues"] }
+  ],
+  "queries": [
+    { "query": "How does a database resolve two transactions blocking each other?", "topic": "deadlocks" },
+    { "query": "How do servers throttle clients that send too many requests?", "topic": "rate-limiting" },
+    { "query": "How can a server trust a user's identity without looking up a session?", "topic": "jwt-authentication" },
+    { "query": "How can services communicate asynchronously?", "topic": "message-queues" }
+  ]
+}

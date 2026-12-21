@@ -1,0 +1,22 @@
+{
+  "documents": [
+    { "id": "err-auth-401", "text": "ERR_AUTH_401: the request has no valid access token. Ask the client to sign in again." },
+    { "id": "err-auth-403", "text": "ERR_AUTH_403: the caller is authenticated but lacks the role required for this resource." },
+    { "id": "err-pay-402", "text": "ERR_PAY_402: the card was declined by the payment provider." },
+    { "id": "err-db-503", "text": "ERR_DB_503: the primary database is unreachable and requests are failing over to the replica." },
+    { "id": "fn-revenue", "text": "calculateMonthlyRevenue sums all settled invoices for the current calendar month." },
+    { "id": "fn-expenses", "text": "calculateMonthlyExpenses sums all approved purchase orders for the current calendar month." },
+    { "id": "fn-churn", "text": "calculateMonthlyChurn divides cancelled subscriptions by active subscriptions at month start." },
+    { "id": "inc-20417", "text": "Incident INC-20417: checkout latency spiked after the cache cluster restarted." }
+  ],
+  "queries": [
+    { "query": "ERR_AUTH_403", "relevant": "err-auth-403", "kind": "exact identifier" },
+    { "query": "ERR_AUTH_401", "relevant": "err-auth-401", "kind": "exact identifier" },
+    { "query": "ERR_DB_503", "relevant": "err-db-503", "kind": "exact identifier" },
+    { "query": "calculateMonthlyExpenses", "relevant": "fn-expenses", "kind": "exact identifier" },
+    { "query": "calculateMonthlyChurn", "relevant": "fn-churn", "kind": "exact identifier" },
+    { "query": "INC-20417", "relevant": "inc-20417", "kind": "exact identifier" },
+    { "query": "purchase rejected by the bank", "relevant": "err-pay-402", "kind": "paraphrase (control)" },
+    { "query": "user is logged in but not permitted to open this page", "relevant": "err-auth-403", "kind": "paraphrase (control)" }
+  ]
+}
