@@ -1,0 +1,58 @@
+[
+  {
+    "id": "db-indexing",
+    "text": "A B-tree index lets PostgreSQL locate rows without scanning the whole table. Adding an index on a frequently filtered column can turn a full table scan into a lookup that touches only a few pages."
+  },
+  {
+    "id": "connection-pooling",
+    "text": "Opening a new database connection for every request is expensive because of the TCP handshake, TLS negotiation and authentication. A connection pool keeps a fixed set of open connections and lends them to requests."
+  },
+  {
+    "id": "caching",
+    "text": "Storing the results of expensive computations in Redis lets later requests skip the work entirely. The hard part is deciding when a stored value is stale and must be evicted or refreshed."
+  },
+  {
+    "id": "idempotency",
+    "text": "An operation is idempotent if performing it twice has the same effect as performing it once. Payment APIs accept an idempotency key so that a client can safely retry a charge after a network timeout."
+  },
+  {
+    "id": "rate-limiting",
+    "text": "A token bucket allows short bursts of traffic while enforcing an average request rate per client. When the bucket is empty the server responds with HTTP 429 and a Retry-After header."
+  },
+  {
+    "id": "circuit-breaker",
+    "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered."
+  },
+  {
+    "id": "message-queues",
+    "text": "Producers publish messages to a broker such as RabbitMQ or Kafka, and consumers process them at their own pace. This decouples services and absorbs spikes in load, at the cost of eventual rather than immediate processing."
+  },
+  {
+    "id": "cap-theorem",
+    "text": "During a network partition a distributed data store must choose between answering every request and guaranteeing that every answer reflects the latest write. Systems that stay available may return outdated values until replicas converge."
+  },
+  {
+    "id": "jwt-authentication",
+    "text": "A JSON Web Token carries signed claims about a user. The server verifies the signature and the expiry time before trusting the claims, so tokens must be short-lived because they cannot easily be revoked."
+  },
+  {
+    "id": "observability",
+    "text": "Structured logs, metrics and distributed traces together explain what a production system is doing. A trace follows one request across service boundaries, showing where the time was spent."
+  },
+  {
+    "id": "horizontal-scaling",
+    "text": "Instead of buying a bigger machine, a stateless web tier can run many identical instances behind a load balancer. Session data must then live outside the instances so that any instance can serve any user."
+  },
+  {
+    "id": "database-migrations",
+    "text": "Schema changes should be applied through versioned migration scripts kept in source control. Renaming a column safely takes several releases: add the new column, write to both, backfill, then drop the old one."
+  },
+  {
+    "id": "retries-backoff",
+    "text": "Retrying a failed call immediately and repeatedly can overwhelm a struggling service. Exponential backoff with random jitter spreads retries out over time so that clients do not all retry at the same moment."
+  },
+  {
+    "id": "deadlocks",
+    "text": "Two transactions that each hold a lock the other needs will wait forever unless the database detects the cycle and aborts one of them. Acquiring locks in a consistent order prevents this situation."
+  }
+]
