@@ -74,11 +74,9 @@ export function normalize(v: Vector): number[] {
   if (norm === 0) {
     throw new VectorError('ZERO_VECTOR', 'cannot normalize a zero vector: it has no direction');
   }
-  const result = new Array<number>(v.length);
-  for (let i = 0; i < v.length; i++) {
-    result[i] = v[i] / norm;
-  }
-  return result;
+  // map, not `new Array(n)` + assignment: a pre-sized array is "holey" in V8, which measured
+  // ~2x slower in later dot products (docs/04-experiments-and-findings.md, Experiment 8).
+  return v.map((x) => x / norm);
 }
 
 /**
