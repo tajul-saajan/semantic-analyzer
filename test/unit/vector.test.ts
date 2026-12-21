@@ -49,6 +49,7 @@ describe('opposite vectors', () => {
   const b = [-2, 4, -6];
   it('have cosine similarity -1', () => assertClose(cosineSimilarity(a, b), -1));
   it('have a negative dot product', () => assert.ok(dot(a, b) < 0));
+  it('are ‖a‖ + ‖b‖ apart', () => assertClose(euclideanDistance(a, b), l2Norm(a) + l2Norm(b), 1e-9));
 });
 
 describe('different magnitudes, same direction', () => {
@@ -122,6 +123,12 @@ describe('non-finite values', () => {
   it('rejects finite inputs whose result overflows', () => {
     assertVectorError(() => l2Norm([1e200, 1e200]), 'NUMERIC_OVERFLOW');
     assertVectorError(() => dot([1e200], [1e200]), 'NUMERIC_OVERFLOW');
+    assertVectorError(() => euclideanDistance([1e200], [-1e200]), 'NUMERIC_OVERFLOW');
+  });
+  it('does not mistake a tiny non-zero vector for the zero vector', () => {
+    assertVectorError(() => l2Norm([1e-200, 1e-200]), 'NUMERIC_UNDERFLOW');
+    assertVectorError(() => normalize([1e-200, 1e-200]), 'NUMERIC_UNDERFLOW');
+    assertVectorError(() => cosineSimilarity([1e-170], [1e-170]), 'NUMERIC_UNDERFLOW');
   });
 });
 

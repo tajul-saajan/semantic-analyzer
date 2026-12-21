@@ -62,8 +62,15 @@ export function dot(a: Vector, b: Vector): number {
 export function l2Norm(v: Vector): number {
   assertValid(v, 'v');
   let sumOfSquares = 0;
+  let hasNonZero = false;
   for (let i = 0; i < v.length; i++) {
     sumOfSquares += v[i] * v[i];
+    if (v[i] !== 0) hasNonZero = true;
+  }
+  // Squaring tiny values can round to 0 (e.g. (1e-200)² underflows). Such a vector has a
+  // direction, so reporting its length as 0 would wrongly make it look like the zero vector.
+  if (sumOfSquares === 0 && hasNonZero) {
+    throw new VectorError('NUMERIC_UNDERFLOW', 'L2 norm underflowed to 0 for a non-zero vector');
   }
   return assertFiniteResult(Math.sqrt(sumOfSquares), 'L2 norm');
 }
@@ -75,7 +82,7 @@ export function normalize(v: Vector): number[] {
     throw new VectorError('ZERO_VECTOR', 'cannot normalize a zero vector: it has no direction');
   }
   // map, not `new Array(n)` + assignment: a pre-sized array is "holey" in V8, which measured
-  // ~2x slower in later dot products (docs/04-experiments-and-findings.md, Experiment 8).
+  // ~2.2x slower in later dot products (docs/04-experiments-and-findings.md, Experiment 8).
   return v.map((x) => x / norm);
 }
 
