@@ -2,9 +2,9 @@
   "experiment": "03-ranking-equivalence",
   "researchQuestion": "Do cosine similarity, dot product and Euclidean distance produce the same document rankings, on raw and on normalized vectors?",
   "environment": {
-    "timestamp": "2026-12-21T15:16:11.860Z",
+    "timestamp": "2026-12-21T15:47:35.459Z",
     "git": {
-      "commit": "74f201fc6bfc8c77848408d56994515d249075f8",
+      "commit": "fb66f4050269b76bd6c3e02bead82b97ea93927d",
       "uncommittedChanges": false
     },
     "model": {

@@ -2,9 +2,9 @@
   "experiment": "06-keyword-vs-semantic",
   "researchQuestion": "For exact identifiers (error codes, function names, ticket ids), does semantic retrieval find the right document as reliably as exact keyword matching, and where does keyword matching fail?",
   "environment": {
-    "timestamp": "2026-12-21T15:16:17.254Z",
+    "timestamp": "2026-12-21T15:47:41.374Z",
     "git": {
-      "commit": "74f201fc6bfc8c77848408d56994515d249075f8",
+      "commit": "fb66f4050269b76bd6c3e02bead82b97ea93927d",
       "uncommittedChanges": false
     },
     "model": {

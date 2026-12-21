@@ -2,9 +2,9 @@
   "experiment": "05-mixed-topic",
   "researchQuestion": "How does semantic search behave when a document contains multiple unrelated concepts?",
   "environment": {
-    "timestamp": "2026-12-21T15:16:15.531Z",
+    "timestamp": "2026-12-21T15:47:39.545Z",
     "git": {
-      "commit": "74f201fc6bfc8c77848408d56994515d249075f8",
+      "commit": "fb66f4050269b76bd6c3e02bead82b97ea93927d",
       "uncommittedChanges": false
     },
     "model": {

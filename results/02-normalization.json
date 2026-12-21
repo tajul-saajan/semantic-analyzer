@@ -2,9 +2,9 @@
   "experiment": "02-normalization",
   "researchQuestion": "Does normalizing embedding vectors change cosine similarity, dot product and Euclidean distance, and do the unit-vector identities hold on real embeddings?",
   "environment": {
-    "timestamp": "2026-12-21T15:16:09.931Z",
+    "timestamp": "2026-12-21T15:47:33.407Z",
     "git": {
-      "commit": "74f201fc6bfc8c77848408d56994515d249075f8",
+      "commit": "fb66f4050269b76bd6c3e02bead82b97ea93927d",
       "uncommittedChanges": false
     },
     "model": {

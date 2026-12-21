@@ -2,9 +2,9 @@
   "experiment": "07-zero-overlap-retrieval",
   "researchQuestion": "Does semantic search rank the intended document highly when the query shares no words with it?",
   "environment": {
-    "timestamp": "2026-12-21T15:16:18.885Z",
+    "timestamp": "2026-12-21T15:47:43.599Z",
     "git": {
-      "commit": "74f201fc6bfc8c77848408d56994515d249075f8",
+      "commit": "fb66f4050269b76bd6c3e02bead82b97ea93927d",
       "uncommittedChanges": false
     },
     "model": {
@@ -99,7 +99,6 @@
           }
         ],
         "lowestScore": 0.7815544178850623,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": []
       },
       {
@@ -123,7 +122,6 @@
           }
         ],
         "lowestScore": 0.7843326350974429,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": [
           "rate-limiting",
           "message-queues",
@@ -153,7 +151,6 @@
           }
         ],
         "lowestScore": 0.7945873389332706,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": []
       },
       {
@@ -177,7 +174,6 @@
           }
         ],
         "lowestScore": 0.7846445645372566,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": [
           "retries-backoff"
         ]
@@ -203,7 +199,6 @@
           }
         ],
         "lowestScore": 0.7652250893623874,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": [
           "idempotency",
           "circuit-breaker"
@@ -230,7 +225,6 @@
           }
         ],
         "lowestScore": 0.7735095546151658,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": [
           "observability",
           "retries-backoff"
@@ -257,7 +251,6 @@
           }
         ],
         "lowestScore": 0.7836494591722521,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": [
           "caching",
           "deadlocks"
@@ -284,7 +277,6 @@
           }
         ],
         "lowestScore": 0.7599215015661147,
-        "keywordScoreOfRelevant": 0,
         "documentsWithAnyKeywordMatch": []
       }
     ],

@@ -2,9 +2,9 @@
   "experiment": "01-pairs",
   "researchQuestion": "How similar does the model consider pairs that are identical, related, unrelated, paraphrased, negated, opposite, near-identical identifiers, cross-lingual, abbreviated and ambiguous?",
   "environment": {
-    "timestamp": "2026-12-21T15:16:08.230Z",
+    "timestamp": "2026-12-21T15:47:30.933Z",
     "git": {
-      "commit": "74f201fc6bfc8c77848408d56994515d249075f8",
+      "commit": "fb66f4050269b76bd6c3e02bead82b97ea93927d",
       "uncommittedChanges": false
     },
     "model": {
