@@ -12,6 +12,7 @@
     "index": "tsx scripts/index-documents.ts",
     "search": "tsx scripts/search.ts",
     "test":"tsx --test \"test/unit/**/*.test.ts\"",
+    "test:integration": "tsx --test \"test/integration/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
