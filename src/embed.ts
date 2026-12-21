@@ -5,12 +5,21 @@
  * normalization can be studied explicitly with src/vector.ts.
  */
 import { env, pipeline } from '@huggingface/transformers';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { MODEL, type TextRole } from './model.ts';
 import type { EmbeddingBatch, LoadedModel } from './types/embedding.ts';
 
 // Keep downloaded model files inside the repository (git-ignored) so they are easy to find and delete.
 env.cacheDir = fileURLToPath(new URL('../.model-cache/', import.meta.url));
+
+/**
+ * Installed transformers.js version. The library does tokenization, inference and pooling, so
+ * an upgrade can change vectors; that is why it is part of the cache key (src/cache.ts).
+ */
+export const TRANSFORMERS_VERSION: string = JSON.parse(
+  readFileSync(new URL('../node_modules/@huggingface/transformers/package.json', import.meta.url), 'utf8'),
+).version;
 
 let loaded: Promise<LoadedModel> | undefined;
 

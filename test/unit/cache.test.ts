@@ -6,7 +6,7 @@ import { describe, it } from 'node:test';
 import { cacheKey, embedWithCache, emptyCache, pruneCache, readCache, writeCache } from '../../src/cache.ts';
 import type { ModelIdentity } from '../../src/types/cache.ts';
 
-const model: ModelIdentity = { id: 'test/model', revision: 'abc123', dtype: 'fp32', pooling: 'mean' };
+const model: ModelIdentity = { id: 'test/model', revision: 'abc123', dtype: 'fp32', pooling: 'mean', library: '1.0.0' };
 
 /** A fake embedder that records what it was asked to embed. No real model needed. */
 function fakeEmbedder() {
@@ -28,6 +28,7 @@ describe('cache keys', () => {
   it('change when the model revision changes', () => assert.notEqual(cacheKey({ ...model, revision: 'def456' }, 'passage: ', 'hello'), base));
   it('change when the weights precision changes', () => assert.notEqual(cacheKey({ ...model, dtype: 'q8' }, 'passage: ', 'hello'), base));
   it('change when pooling changes', () => assert.notEqual(cacheKey({ ...model, pooling: 'cls' }, 'passage: ', 'hello'), base));
+  it('change when the inference library version changes', () => assert.notEqual(cacheKey({ ...model, library: '2.0.0' }, 'passage: ', 'hello'), base));
 });
 
 describe('embedWithCache', () => {

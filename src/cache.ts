@@ -3,8 +3,8 @@
  *
  * A vector is only valid for the exact text AND the exact model that produced it.
  * So the key hashes both: changing the text, the prefix, the model id, its revision,
- * its weights precision or its pooling yields a new key, and the stale vector is
- * simply never looked up again. No timestamps, no manual invalidation.
+ * its weights precision, its pooling or the inference library version yields a new key,
+ * and the stale vector is simply never looked up again. No timestamps, no manual invalidation.
  */
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -13,7 +13,7 @@ import type { CachedEmbeddings, CacheFile, Embedder, ModelIdentity } from './typ
 
 export function cacheKey(model: ModelIdentity, prefix: string, text: string): string {
   const material = JSON.stringify({
-    model: { id: model.id, revision: model.revision, dtype: model.dtype, pooling: model.pooling },
+    model: { id: model.id, revision: model.revision, dtype: model.dtype, pooling: model.pooling, library: model.library },
     prefix,
     text,
   });

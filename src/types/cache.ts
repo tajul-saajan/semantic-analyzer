@@ -3,6 +3,8 @@ export interface ModelIdentity {
   revision: string;
   dtype: string;
   pooling: string;
+  /** Version of the inference library (transformers.js), which also shapes the vectors. */
+  library: string;
 }
 
 export interface CacheFile {
