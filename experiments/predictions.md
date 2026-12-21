@@ -8,37 +8,37 @@ Similarity scores here are cosine similarity, from −1 (opposite) to 1 (same di
 Write a number, a range (`0.6–0.8`) or a relative claim (`lower than paraphrasing`).
 Leave the "Reasoning" column brief: what mental model led to the guess?
 
-**Predicted by:** _name_ · **Date:** _yyyy-mm-dd_
+**Predicted by:** Tajul Islam · **Date:** 2026-12-21 20:36
 
 ## Before you start: two calibration guesses
 
 1. What cosine similarity would you expect between two completely unrelated sentences
-   (say, about cooking and about databases)? ______
-2. Is the full −1 to 1 range used in practice, or do scores cluster somewhere? ______
+   (say, about cooking and about databases)? 0
+2. Is the full −1 to 1 range used in practice, or do scores cluster somewhere? range
 
 ## Experiment 1: controlled pairs (`npm run exp:pairs`)
 
 | Category | Text A | Text B | Predicted cosine | Reasoning |
-|---|---|---|---|---|
-| Identity | PostgreSQL | PostgreSQL | | |
-| Related concepts | PostgreSQL | MySQL | | |
-| Unrelated concepts | PostgreSQL | Elephant | | |
-| Paraphrasing | Reduce database latency | Make SQL queries faster | | |
-| Negation | Allow expired tokens | Do not allow expired tokens | | |
-| Antonyms | Increase memory usage | Decrease memory usage | | |
-| Exact identifiers | ERR_AUTH_401 | ERR_AUTH_403 | | |
-| Multilingual | Database connection failed | ডেটাবেস সংযোগ ব্যর্থ হয়েছে | | |
-| Code identifiers | calculateMonthlyRevenue | calcMthRev | | |
-| Ambiguity | Bank account | River bank | | |
+| --- | --- | --- | --- | --- |
+| Identity | PostgreSQL | PostgreSQL | close to 1 | |
+| Related concepts | PostgreSQL | MySQL | less than 1 but greater than 0 | |
+| Unrelated concepts | PostgreSQL | Elephant | close to 0 | |
+| Paraphrasing | Reduce database latency | Make SQL queries faster | close to 1 | |
+| Negation | Allow expired tokens | Do not allow expired tokens | close to or equal -1 | |
+| Antonyms | Increase memory usage | Decrease memory usage | -1 | |
+| Exact identifiers | ERR_AUTH_401 | ERR_AUTH_403 | 0.5 | |
+| Multilingual | Database connection failed | ডেটাবেস সংযোগ ব্যর্থ হয়েছে | no idea | |
+| Code identifiers | calculateMonthlyRevenue | calcMthRev | close to 0.5 | |
+| Ambiguity | Bank account | River bank | no idea | |
 
-Rank the ten categories from most to least similar: ______
+Rank the ten categories from most to least similar: Identity, Paraphrasing, Related concepts, multi lingual, code identifiers, exact identifiers, unrelated concepts, antonyms, negation
 
-Which pair do you expect the model to get most "wrong" from a human point of view? ______
+Which pair do you expect the model to get most "wrong" from a human point of view? Ambiguity
 
 ## Experiment 2: normalization (`npm run exp:normalization`)
 
 | Question | Prediction |
-|---|---|
+| --- | --- |
 | Does normalizing change cosine similarity? | |
 | Does it change the dot product? | |
 | Does it change Euclidean distance? | |
@@ -48,7 +48,7 @@ Which pair do you expect the model to get most "wrong" from a human point of vie
 ## Experiment 3: ranking equivalence (`npm run exp:ranking`)
 
 | Question | Prediction |
-|---|---|
+| --- | --- |
 | On **normalized** vectors, do cosine, dot and Euclidean give identical rankings for all 8 queries? | |
 | On **raw** vectors, does the dot-product ranking match cosine for all 8 queries? | |
 | On **raw** vectors, does the Euclidean ranking match cosine for all 8 queries? | |
@@ -60,7 +60,7 @@ Query: _How does a circuit breaker protect a system from a failing dependency?_ 
 `circuit-breaker` document with 0–16 unrelated sentences appended.
 
 | Variant | Predicted cosine (or trend) | Predicted rank of 14 |
-|---|---|---|
+| --- | --- | --- |
 | +0 sentences | | |
 | +1 | | |
 | +2 | | |
@@ -79,7 +79,7 @@ Two merged documents are added to the corpus: deadlocks + rate limiting, and JWT
 authentication + message queues. The originals stay in.
 
 | Query | Merged doc ranks above or below the original? | Predicted rank of merged doc (of 16) |
-|---|---|---|
+| --- | --- | --- |
 | How does a database resolve two transactions blocking each other? | | |
 | How do servers throttle clients that send too many requests? | | |
 | How can a server trust a user's identity without looking up a session? | | |
@@ -88,7 +88,7 @@ authentication + message queues. The originals stay in.
 ## Experiment 6: keyword vs semantic (`npm run exp:keyword`)
 
 | Query | Semantic search ranks the intended doc 1st? | Keyword match ranks it 1st? |
-|---|---|---|
+| --- | --- | --- |
 | ERR_AUTH_403 | | |
 | ERR_AUTH_401 | | |
 | ERR_DB_503 | | |
@@ -104,7 +104,7 @@ the next best one under semantic search: large, small or negative? ______
 ## Experiment 7: retrieval without shared words (`npm run exp:retrieval`)
 
 | Id | Query | Intended doc | Predicted rank of 14 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | q1 | my SELECT statements crawl as the dataset grows | db-indexing | |
 | q2 | reuse sockets to the SQL server rather than dialing for each call | connection-pooling | |
 | q3 | remember answers to costly calculations so they aren't recomputed | caching | |
@@ -120,7 +120,7 @@ Gap between the best and worst document's score for a typical query: ______
 ## Experiment 8: latency (`npm run exp:latency`)
 
 | Measurement | Prediction |
-|---|---|
+| --- | --- |
 | Model load in a fresh process (ms) | |
 | First inference after load, one short text (ms) | |
 | Warm inference, one text (ms) | |
