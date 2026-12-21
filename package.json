@@ -8,7 +8,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "tsx --test \"test/unit/**/*.test.ts\"",
+    "compare": "tsx scripts/compare.ts",
+    "index": "tsx scripts/index-documents.ts",
+    "search": "tsx scripts/search.ts",
+    "test":"tsx --test \"test/unit/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
