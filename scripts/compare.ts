@@ -8,6 +8,7 @@
  */
 import { embed, loadModel } from '../src/embed.ts';
 import { MODEL } from '../src/model.ts';
+import { median, microsecondsPerCall } from '../src/timing.ts';
 import type { Vector } from '../src/types/vector.ts';
 import { cosineSimilarity, dot, euclideanDistance, l2Norm, normalize } from '../src/vector.ts';
 
@@ -20,25 +21,7 @@ if (textA === undefined || textB === undefined || rest.length > 0) {
   process.exit(1);
 }
 
-function median(values: number[]): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-}
-
-/**
- * One similarity call takes microseconds, below a single timer reading's useful resolution,
- * so time many calls and divide. The first pass warms up the JIT and is discarded.
- */
-function timePerCall(fn: () => number): number {
-  let sink = 0;
-  for (let i = 0; i < 1_000; i++) sink += fn();
-  const start = process.hrtime.bigint();
-  for (let i = 0; i < SIMILARITY_ITERATIONS; i++) sink += fn();
-  const elapsedNs = Number(process.hrtime.bigint() - start);
-  if (Number.isNaN(sink)) throw new Error('unreachable: keeps the loop from being optimised away');
-  return elapsedNs / SIMILARITY_ITERATIONS / 1_000; // microseconds
-}
+const timePerCall = (fn: () => number) => microsecondsPerCall(fn, SIMILARITY_ITERATIONS);
 
 const { loadMs } = await loadModel();
 const first = await embed([textA, textB], 'query');
