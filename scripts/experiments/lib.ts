@@ -22,12 +22,19 @@ function git(...args: string[]): string {
   }
 }
 
+/** Paths whose contents can change a result. Edits elsewhere (results/, notes) do not matter. */
+const RESULT_AFFECTING_PATHS = ['src', 'scripts', 'data', 'package.json', 'package-lock.json'];
+
 /** Everything needed to know which code, model and machine produced a result. */
 export async function environment() {
   const transformers = await readJson<{ version: string }>('node_modules/@huggingface/transformers/package.json');
   return {
     timestamp: new Date().toISOString(),
-    git: { commit: git('rev-parse', 'HEAD'), uncommittedChanges: git('status', '--porcelain') !== '' },
+    git: {
+      commit: git('rev-parse', 'HEAD'),
+      /** True if code, inputs or dependencies differed from the commit when the run happened. */
+      uncommittedChanges: git('status', '--porcelain', '--', ...RESULT_AFFECTING_PATHS) !== '',
+    },
     model: MODEL,
     runtime: { node: process.version, transformersJs: transformers.version },
     machine: {
