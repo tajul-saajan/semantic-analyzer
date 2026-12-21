@@ -43,7 +43,6 @@ const results = queries.map((q, i) => {
     score: ranking[position].score,
     top3: ranking.slice(0, 3).map((r) => ({ id: r.id, score: r.score })),
     lowestScore: ranking.at(-1)!.score,
-    keywordScoreOfRelevant: keywordScore(q.query, index.documents.find((d) => d.id === q.relevant)!.text),
     documentsWithAnyKeywordMatch: index.documents.filter((d) => keywordScore(q.query, d.text) > 0).map((d) => d.id),
   };
 });

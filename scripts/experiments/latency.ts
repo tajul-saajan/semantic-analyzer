@@ -4,7 +4,8 @@
  *   npm run exp:latency
  *
  * Separates three costs that are easy to conflate:
- *   cold start    - a fresh process importing the library and loading the model (5 processes)
+ *   cold start    - a fresh process importing the library and loading the model (5 processes;
+ *                   later ones benefit from the OS file cache, so the first is reported apart)
  *   warm inference - embedding text once the model is in memory (20 runs per batch size)
  *   similarity    - comparing vectors that already exist (microseconds per call)
  *
@@ -25,26 +26,28 @@ import { readJson, table, writeReport } from './lib.ts';
 const COLD_RUNS = 5;
 const WARM_RUNS = 20;
 const WARM_UP_RUNS = 3;
-const BATCH_SIZES = [1, 8, 14];
-const SIMILARITY_REPEATS = 5; // set in similarity-probe.ts; repeated here for the report
+
+const documents = await readJson<SourceDocument[]>('data/documents.json');
+const BATCH_SIZES = [1, 8, documents.length];
 
 const stats = (values: number[]) => ({ median: median(values), min: Math.min(...values), max: Math.max(...values), runs: values });
 const ms = (n: number) => n.toFixed(1);
 
-// Cold start, each in a fresh process.
+// Cold start, each in a fresh process. After the first run the operating system usually keeps
+// the model file in its file cache, so runs 2..N skip most disk reads; run 1 is reported apart.
 const probe = fileURLToPath(new URL('./cold-start-probe.ts', import.meta.url));
 const coldRuns = Array.from({ length: COLD_RUNS }, () => {
   const output = execFileSync(process.execPath, ['--import', 'tsx', probe], { encoding: 'utf8' });
-  return JSON.parse(output.trim().split('\n').at(-1)!) as { processStartToScript: number; importMs: number; loadMs: number; firstInferenceMs: number };
+  return JSON.parse(output.trim().split('\n').at(-1)!) as { importMs: number; loadMs: number; firstInferenceMs: number };
 });
 const cold = {
   importMs: stats(coldRuns.map((r) => r.importMs)),
   loadMs: stats(coldRuns.map((r) => r.loadMs)),
   firstInferenceMs: stats(coldRuns.map((r) => r.firstInferenceMs)),
+  firstRunLoadMs: coldRuns[0].loadMs,
 };
 
 // Warm inference, in this process.
-const documents = await readJson<SourceDocument[]>('data/documents.json');
 await loadModel();
 for (let i = 0; i < WARM_UP_RUNS; i++) await embed([documents[0].text], 'passage');
 
@@ -62,7 +65,7 @@ const workDir = await mkdtemp(join(tmpdir(), 'latency-'));
 const vectorsPath = join(workDir, 'vectors.json');
 await writeFile(vectorsPath, JSON.stringify(vectors));
 const similarityProbe = fileURLToPath(new URL('./similarity-probe.ts', import.meta.url));
-type ProbeResult = { median: number; min: number; max: number; runs: number[] };
+type ProbeResult = { repeats: number; median: number; min: number; max: number; runs: number[] };
 const timeOperation = (operation: string): ProbeResult => {
   const output = execFileSync(process.execPath, ['--import', 'tsx', similarityProbe, operation, vectorsPath], { encoding: 'utf8' });
   return JSON.parse(output.trim().split('\n').at(-1)!) as ProbeResult;
@@ -71,8 +74,9 @@ const similarity = {
   cosineRaw: timeOperation('cosineRaw'),
   dotNormalized: timeOperation('dotNormalized'),
   euclideanRaw: timeOperation('euclideanRaw'),
-  bruteForceTop3Over14Documents: timeOperation('bruteForceTop3'),
+  bruteForceTop3: timeOperation('bruteForceTop3'),
 };
+const similarityRepeats = similarity.cosineRaw.repeats;
 await rm(workDir, { recursive: true });
 
 const us = (s: { median: number; min: number; max: number }) => [s.median.toFixed(2), s.min.toFixed(2), s.max.toFixed(2)];
@@ -82,7 +86,7 @@ await writeReport({
   title: 'Experiment 8: cold start, warm inference and similarity latency',
   researchQuestion: 'How long do model loading, embedding generation and similarity calculation each take, and how do they compare?',
   command: 'npm run exp:latency',
-  data: { cold, warm, similarity, settings: { COLD_RUNS, WARM_RUNS, WARM_UP_RUNS, BATCH_SIZES, SIMILARITY_REPEATS } },
+  data: { cold, warm, similarity, settings: { COLD_RUNS, WARM_RUNS, WARM_UP_RUNS, BATCH_SIZES, similarityRepeats, documents: documents.length } },
   markdown: [
     `## Cold start (${COLD_RUNS} fresh processes, model already downloaded)`,
     '',
@@ -95,6 +99,8 @@ await writeReport({
       ],
     ),
     '',
+    `Model load in the first of the ${COLD_RUNS} processes: ${ms(cold.firstRunLoadMs)} ms. Later processes usually find the model file in the operating system's file cache, so the median reflects a "warm disk" start; a first start after a reboot may be slower.`,
+    '',
     `## Warm inference (${WARM_RUNS} runs per batch size after ${WARM_UP_RUNS} warm-up runs)`,
     '',
     table(
@@ -102,7 +108,7 @@ await writeReport({
       warm.map((w) => [w.batchSize, ms(w.median), ms(w.min), ms(w.max), ms(w.medianPerText)]),
     ),
     '',
-    `## Similarity on existing vectors (µs per call; median, min, max of ${SIMILARITY_REPEATS} repeats of 10,000 calls)`,
+    `## Similarity on existing vectors (µs per call; median, min, max of ${similarityRepeats} repeats of 10,000 calls)`,
     '',
     'Each operation is timed in its own fresh process. Timing several in one process biased the results by measurement order.',
     '',
@@ -112,7 +118,7 @@ await writeReport({
         ['Cosine similarity (raw vectors)', ...us(similarity.cosineRaw)],
         ['Dot product (normalized vectors)', ...us(similarity.dotNormalized)],
         ['Euclidean distance (raw vectors)', ...us(similarity.euclideanRaw)],
-        ['Brute-force top-3 over 14 documents', ...us(similarity.bruteForceTop3Over14Documents)],
+        [`Brute-force top-3 over ${documents.length} documents`, ...us(similarity.bruteForceTop3)],
       ],
     ),
   ],

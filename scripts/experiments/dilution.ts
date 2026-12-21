@@ -78,6 +78,6 @@ await writeReport({
     '',
     table(['Variant', 'Tokens', 'Truncated', 'Cosine to query', 'Rank in corpus'], truncation.map(row)),
     '',
-    `"Tokens" is the length before truncation; the model only sees the first ${MODEL.maxTokens}. Rank is out of the 14 corpus documents, with this variant standing in for the original.`,
+    `"Tokens" is the length before truncation; the model only sees the first ${MODEL.maxTokens}. Rank is out of the ${index.documents.length} corpus documents, with this variant standing in for the original.`,
   ],
 });

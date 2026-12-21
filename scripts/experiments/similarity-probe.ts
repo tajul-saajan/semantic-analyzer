@@ -32,4 +32,4 @@ const fn = operations[operation];
 if (!fn) throw new Error(`unknown operation ${operation}; expected one of ${Object.keys(operations).join(', ')}`);
 
 const runs = Array.from({ length: REPEATS }, () => microsecondsPerCall(fn));
-console.log(JSON.stringify({ operation, median: median(runs), min: Math.min(...runs), max: Math.max(...runs), runs }));
+console.log(JSON.stringify({ operation, repeats: REPEATS, median: median(runs), min: Math.min(...runs), max: Math.max(...runs), runs }));

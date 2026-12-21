@@ -81,7 +81,7 @@ await writeReport({
   command: 'npm run exp:ranking',
   data: { documentNorms: docNorms, queries: results },
   markdown: [
-    '## Agreement with the cosine ranking (all 14 documents)',
+    `## Agreement with the cosine ranking (all ${rawDocs.length} documents)`,
     '',
     'Kendall\'s tau: 1 means the full ordering is identical to cosine\'s, lower values mean more pairs swapped.',
     '',
