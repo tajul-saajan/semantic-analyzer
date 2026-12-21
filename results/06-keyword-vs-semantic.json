@@ -1,0 +1,391 @@
+{
+  "experiment": "06-keyword-vs-semantic",
+  "researchQuestion": "For exact identifiers (error codes, function names, ticket ids), does semantic retrieval find the right document as reliably as exact keyword matching, and where does keyword matching fail?",
+  "environment": {
+    "timestamp": "2026-12-21T14:41:35.975Z",
+    "git": {
+      "commit": "e9a7c2338f368e00d926f5d1cf010768a285fca7",
+      "uncommittedChanges": false
+    },
+    "model": {
+      "id": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "upstream": "intfloat/multilingual-e5-small",
+      "license": "MIT",
+      "dtype": "fp32",
+      "pooling": "mean",
+      "dimensions": 384,
+      "maxTokens": 512,
+      "prefixes": {
+        "query": "query: ",
+        "passage": "passage: "
+      }
+    },
+    "runtime": {
+      "node": "v22.14.0",
+      "transformersJs": "4.3.2"
+    },
+    "machine": {
+      "platform": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "cpuCount": 12,
+      "memoryGiB": 24
+    }
+  },
+  "results": [
+    {
+      "query": "ERR_AUTH_403",
+      "relevant": "err-auth-403",
+      "kind": "exact identifier",
+      "semantic": {
+        "rank": 2,
+        "tiedWith": 0,
+        "score": 0.8744015223244925,
+        "top": {
+          "id": "err-auth-401",
+          "score": 0.8895459914858982
+        },
+        "marginOverBestOther": -0.01514446916140566,
+        "scores": {
+          "err-auth-401": 0.8895459914858982,
+          "err-auth-403": 0.8744015223244925,
+          "err-pay-402": 0.851490641898027,
+          "err-db-503": 0.8480627735314691,
+          "fn-revenue": 0.8024925203810483,
+          "fn-expenses": 0.7881664909734822,
+          "fn-churn": 0.8009200108882949,
+          "inc-20417": 0.823849573995367
+        }
+      },
+      "keyword": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 1,
+        "top": {
+          "id": "err-auth-403",
+          "score": 1
+        },
+        "scores": {
+          "err-auth-401": 0,
+          "err-auth-403": 1,
+          "err-pay-402": 0,
+          "err-db-503": 0,
+          "fn-revenue": 0,
+          "fn-expenses": 0,
+          "fn-churn": 0,
+          "inc-20417": 0
+        }
+      }
+    },
+    {
+      "query": "ERR_AUTH_401",
+      "relevant": "err-auth-401",
+      "kind": "exact identifier",
+      "semantic": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 0.8933662259440383,
+        "top": {
+          "id": "err-auth-401",
+          "score": 0.8933662259440383
+        },
+        "marginOverBestOther": 0.03038645549620622,
+        "scores": {
+          "err-auth-401": 0.8933662259440383,
+          "err-auth-403": 0.862979770447832,
+          "err-pay-402": 0.8540016883759063,
+          "err-db-503": 0.8347146557075984,
+          "fn-revenue": 0.8045403603624705,
+          "fn-expenses": 0.791066293488615,
+          "fn-churn": 0.8028987393793374,
+          "inc-20417": 0.8238103898919993
+        }
+      },
+      "keyword": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 1,
+        "top": {
+          "id": "err-auth-401",
+          "score": 1
+        },
+        "scores": {
+          "err-auth-401": 1,
+          "err-auth-403": 0,
+          "err-pay-402": 0,
+          "err-db-503": 0,
+          "fn-revenue": 0,
+          "fn-expenses": 0,
+          "fn-churn": 0,
+          "inc-20417": 0
+        }
+      }
+    },
+    {
+      "query": "ERR_DB_503",
+      "relevant": "err-db-503",
+      "kind": "exact identifier",
+      "semantic": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 0.8827602326351057,
+        "top": {
+          "id": "err-db-503",
+          "score": 0.8827602326351057
+        },
+        "marginOverBestOther": 0.02921884909530681,
+        "scores": {
+          "err-auth-401": 0.8535413835397989,
+          "err-auth-403": 0.8432182091807517,
+          "err-pay-402": 0.8313956391627991,
+          "err-db-503": 0.8827602326351057,
+          "fn-revenue": 0.7862209500757892,
+          "fn-expenses": 0.7828695102465676,
+          "fn-churn": 0.78078337700431,
+          "inc-20417": 0.8209241948407575
+        }
+      },
+      "keyword": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 1,
+        "top": {
+          "id": "err-db-503",
+          "score": 1
+        },
+        "scores": {
+          "err-auth-401": 0,
+          "err-auth-403": 0,
+          "err-pay-402": 0,
+          "err-db-503": 1,
+          "fn-revenue": 0,
+          "fn-expenses": 0,
+          "fn-churn": 0,
+          "inc-20417": 0
+        }
+      }
+    },
+    {
+      "query": "calculateMonthlyExpenses",
+      "relevant": "fn-expenses",
+      "kind": "exact identifier",
+      "semantic": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 0.9077348453064505,
+        "top": {
+          "id": "fn-expenses",
+          "score": 0.9077348453064505
+        },
+        "marginOverBestOther": 0.02162495202194281,
+        "scores": {
+          "err-auth-401": 0.7910410168438161,
+          "err-auth-403": 0.7706517623056487,
+          "err-pay-402": 0.7721837218684311,
+          "err-db-503": 0.7672873376582668,
+          "fn-revenue": 0.8861098932845077,
+          "fn-expenses": 0.9077348453064505,
+          "fn-churn": 0.8740826721193673,
+          "inc-20417": 0.8008800674472233
+        }
+      },
+      "keyword": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 1,
+        "top": {
+          "id": "fn-expenses",
+          "score": 1
+        },
+        "scores": {
+          "err-auth-401": 0,
+          "err-auth-403": 0,
+          "err-pay-402": 0,
+          "err-db-503": 0,
+          "fn-revenue": 0,
+          "fn-expenses": 1,
+          "fn-churn": 0,
+          "inc-20417": 0
+        }
+      }
+    },
+    {
+      "query": "calculateMonthlyChurn",
+      "relevant": "fn-churn",
+      "kind": "exact identifier",
+      "semantic": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 0.9080127919726358,
+        "top": {
+          "id": "fn-churn",
+          "score": 0.9080127919726358
+        },
+        "marginOverBestOther": 0.035152623290925944,
+        "scores": {
+          "err-auth-401": 0.7951393866966274,
+          "err-auth-403": 0.7773697190943369,
+          "err-pay-402": 0.7567654473722261,
+          "err-db-503": 0.7680167023937421,
+          "fn-revenue": 0.8728601686817099,
+          "fn-expenses": 0.8722382124396542,
+          "fn-churn": 0.9080127919726358,
+          "inc-20417": 0.8037952618169044
+        }
+      },
+      "keyword": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 1,
+        "top": {
+          "id": "fn-churn",
+          "score": 1
+        },
+        "scores": {
+          "err-auth-401": 0,
+          "err-auth-403": 0,
+          "err-pay-402": 0,
+          "err-db-503": 0,
+          "fn-revenue": 0,
+          "fn-expenses": 0,
+          "fn-churn": 1,
+          "inc-20417": 0
+        }
+      }
+    },
+    {
+      "query": "INC-20417",
+      "relevant": "inc-20417",
+      "kind": "exact identifier",
+      "semantic": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 0.8333496376515882,
+        "top": {
+          "id": "inc-20417",
+          "score": 0.8333496376515882
+        },
+        "marginOverBestOther": 0.027064532282091047,
+        "scores": {
+          "err-auth-401": 0.8062851053694972,
+          "err-auth-403": 0.7824968562188783,
+          "err-pay-402": 0.7857825125155781,
+          "err-db-503": 0.767145957716242,
+          "fn-revenue": 0.7941172245536974,
+          "fn-expenses": 0.7802791411255806,
+          "fn-churn": 0.7777765662992371,
+          "inc-20417": 0.8333496376515882
+        }
+      },
+      "keyword": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 1,
+        "top": {
+          "id": "inc-20417",
+          "score": 1
+        },
+        "scores": {
+          "err-auth-401": 0,
+          "err-auth-403": 0,
+          "err-pay-402": 0,
+          "err-db-503": 0,
+          "fn-revenue": 0,
+          "fn-expenses": 0,
+          "fn-churn": 0,
+          "inc-20417": 1
+        }
+      }
+    },
+    {
+      "query": "purchase rejected by the bank",
+      "relevant": "err-pay-402",
+      "kind": "paraphrase (control)",
+      "semantic": {
+        "rank": 1,
+        "tiedWith": 0,
+        "score": 0.8511651176328325,
+        "top": {
+          "id": "err-pay-402",
+          "score": 0.8511651176328325
+        },
+        "marginOverBestOther": 0.019215476811388243,
+        "scores": {
+          "err-auth-401": 0.8264593384597796,
+          "err-auth-403": 0.8091499313160221,
+          "err-pay-402": 0.8511651176328325,
+          "err-db-503": 0.8319496408214443,
+          "fn-revenue": 0.7988415141593395,
+          "fn-expenses": 0.812422454201419,
+          "fn-churn": 0.7958778660548215,
+          "inc-20417": 0.8187159477569782
+        }
+      },
+      "keyword": {
+        "rank": 2,
+        "tiedWith": 6,
+        "score": 0,
+        "top": {
+          "id": "fn-expenses",
+          "score": 0.3333333333333333
+        },
+        "scores": {
+          "err-auth-401": 0,
+          "err-auth-403": 0,
+          "err-pay-402": 0,
+          "err-db-503": 0,
+          "fn-revenue": 0,
+          "fn-expenses": 0.3333333333333333,
+          "fn-churn": 0,
+          "inc-20417": 0
+        }
+      }
+    },
+    {
+      "query": "user is logged in but not permitted to open this page",
+      "relevant": "err-auth-403",
+      "kind": "paraphrase (control)",
+      "semantic": {
+        "rank": 2,
+        "tiedWith": 0,
+        "score": 0.8542947859236814,
+        "top": {
+          "id": "err-auth-401",
+          "score": 0.8739296352932097
+        },
+        "marginOverBestOther": -0.019634849369528307,
+        "scores": {
+          "err-auth-401": 0.8739296352932097,
+          "err-auth-403": 0.8542947859236814,
+          "err-pay-402": 0.8023839373205477,
+          "err-db-503": 0.8354081100236534,
+          "fn-revenue": 0.782526691649887,
+          "fn-expenses": 0.7891160403114771,
+          "fn-churn": 0.8042752069355026,
+          "inc-20417": 0.8252936952109592
+        }
+      },
+      "keyword": {
+        "rank": 1,
+        "tiedWith": 7,
+        "score": 0,
+        "top": {
+          "id": "err-auth-401",
+          "score": 0
+        },
+        "scores": {
+          "err-auth-401": 0,
+          "err-auth-403": 0,
+          "err-pay-402": 0,
+          "err-db-503": 0,
+          "fn-revenue": 0,
+          "fn-expenses": 0,
+          "fn-churn": 0,
+          "inc-20417": 0
+        }
+      }
+    }
+  ]
+}

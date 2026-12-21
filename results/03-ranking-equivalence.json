@@ -1,0 +1,1163 @@
+{
+  "experiment": "03-ranking-equivalence",
+  "researchQuestion": "Do cosine similarity, dot product and Euclidean distance produce the same document rankings, on raw and on normalized vectors?",
+  "environment": {
+    "timestamp": "2026-12-21T14:41:30.331Z",
+    "git": {
+      "commit": "e9a7c2338f368e00d926f5d1cf010768a285fca7",
+      "uncommittedChanges": false
+    },
+    "model": {
+      "id": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "upstream": "intfloat/multilingual-e5-small",
+      "license": "MIT",
+      "dtype": "fp32",
+      "pooling": "mean",
+      "dimensions": 384,
+      "maxTokens": 512,
+      "prefixes": {
+        "query": "query: ",
+        "passage": "passage: "
+      }
+    },
+    "runtime": {
+      "node": "v22.14.0",
+      "transformersJs": "4.3.2"
+    },
+    "machine": {
+      "platform": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "cpuCount": 12,
+      "memoryGiB": 24
+    }
+  },
+  "results": {
+    "documentNorms": [
+      {
+        "id": "deadlocks",
+        "norm": 4.897744154903526
+      },
+      {
+        "id": "caching",
+        "norm": 4.885503249738393
+      },
+      {
+        "id": "circuit-breaker",
+        "norm": 4.873284149847795
+      },
+      {
+        "id": "connection-pooling",
+        "norm": 4.864222240137325
+      },
+      {
+        "id": "message-queues",
+        "norm": 4.781605628496872
+      },
+      {
+        "id": "db-indexing",
+        "norm": 4.770884605333823
+      },
+      {
+        "id": "retries-backoff",
+        "norm": 4.757686573894955
+      },
+      {
+        "id": "idempotency",
+        "norm": 4.756813746489714
+      },
+      {
+        "id": "database-migrations",
+        "norm": 4.746358368267473
+      },
+      {
+        "id": "observability",
+        "norm": 4.730464562098962
+      },
+      {
+        "id": "jwt-authentication",
+        "norm": 4.717365333525781
+      },
+      {
+        "id": "horizontal-scaling",
+        "norm": 4.708652512917492
+      },
+      {
+        "id": "rate-limiting",
+        "norm": 4.660035100646699
+      },
+      {
+        "id": "cap-theorem",
+        "norm": 4.6551478762059855
+      }
+    ],
+    "queries": [
+      {
+        "id": "q1",
+        "query": "my SELECT statements crawl as the dataset grows",
+        "queryNorm": 4.878632640979882,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "cap-theorem",
+              "deadlocks",
+              "db-indexing",
+              "caching",
+              "database-migrations",
+              "horizontal-scaling",
+              "connection-pooling",
+              "message-queues",
+              "circuit-breaker",
+              "observability",
+              "retries-backoff",
+              "idempotency",
+              "jwt-authentication",
+              "rate-limiting"
+            ],
+            "dot": [
+              "deadlocks",
+              "caching",
+              "connection-pooling",
+              "circuit-breaker",
+              "db-indexing",
+              "database-migrations",
+              "message-queues",
+              "horizontal-scaling",
+              "cap-theorem",
+              "observability",
+              "retries-backoff",
+              "idempotency",
+              "jwt-authentication",
+              "rate-limiting"
+            ],
+            "euclidean": [
+              "cap-theorem",
+              "db-indexing",
+              "deadlocks",
+              "database-migrations",
+              "horizontal-scaling",
+              "caching",
+              "connection-pooling",
+              "message-queues",
+              "observability",
+              "circuit-breaker",
+              "retries-backoff",
+              "jwt-authentication",
+              "idempotency",
+              "rate-limiting"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "cap-theorem",
+              "deadlocks",
+              "db-indexing",
+              "caching",
+              "database-migrations",
+              "horizontal-scaling",
+              "connection-pooling",
+              "message-queues",
+              "circuit-breaker",
+              "observability",
+              "retries-backoff",
+              "idempotency",
+              "jwt-authentication",
+              "rate-limiting"
+            ],
+            "dot": [
+              "cap-theorem",
+              "deadlocks",
+              "db-indexing",
+              "caching",
+              "database-migrations",
+              "horizontal-scaling",
+              "connection-pooling",
+              "message-queues",
+              "circuit-breaker",
+              "observability",
+              "retries-backoff",
+              "idempotency",
+              "jwt-authentication",
+              "rate-limiting"
+            ],
+            "euclidean": [
+              "cap-theorem",
+              "deadlocks",
+              "db-indexing",
+              "caching",
+              "database-migrations",
+              "horizontal-scaling",
+              "connection-pooling",
+              "message-queues",
+              "circuit-breaker",
+              "observability",
+              "retries-backoff",
+              "idempotency",
+              "jwt-authentication",
+              "rate-limiting"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.6263736263736264,
+              "top1Agrees": false
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.8901098901098901,
+              "top1Agrees": true
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      },
+      {
+        "id": "q2",
+        "query": "reuse sockets to the SQL server rather than dialing for each call",
+        "queryNorm": 4.761541795263206,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "connection-pooling",
+              "cap-theorem",
+              "database-migrations",
+              "horizontal-scaling",
+              "deadlocks",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "db-indexing",
+              "idempotency",
+              "circuit-breaker",
+              "message-queues",
+              "observability",
+              "jwt-authentication"
+            ],
+            "dot": [
+              "connection-pooling",
+              "deadlocks",
+              "caching",
+              "database-migrations",
+              "circuit-breaker",
+              "horizontal-scaling",
+              "cap-theorem",
+              "retries-backoff",
+              "db-indexing",
+              "message-queues",
+              "idempotency",
+              "rate-limiting",
+              "observability",
+              "jwt-authentication"
+            ],
+            "euclidean": [
+              "connection-pooling",
+              "cap-theorem",
+              "database-migrations",
+              "horizontal-scaling",
+              "deadlocks",
+              "caching",
+              "rate-limiting",
+              "retries-backoff",
+              "db-indexing",
+              "idempotency",
+              "message-queues",
+              "circuit-breaker",
+              "observability",
+              "jwt-authentication"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "connection-pooling",
+              "cap-theorem",
+              "database-migrations",
+              "horizontal-scaling",
+              "deadlocks",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "db-indexing",
+              "idempotency",
+              "circuit-breaker",
+              "message-queues",
+              "observability",
+              "jwt-authentication"
+            ],
+            "dot": [
+              "connection-pooling",
+              "cap-theorem",
+              "database-migrations",
+              "horizontal-scaling",
+              "deadlocks",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "db-indexing",
+              "idempotency",
+              "circuit-breaker",
+              "message-queues",
+              "observability",
+              "jwt-authentication"
+            ],
+            "euclidean": [
+              "connection-pooling",
+              "cap-theorem",
+              "database-migrations",
+              "horizontal-scaling",
+              "deadlocks",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "db-indexing",
+              "idempotency",
+              "circuit-breaker",
+              "message-queues",
+              "observability",
+              "jwt-authentication"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.6043956043956044,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.9560439560439561,
+              "top1Agrees": true
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      },
+      {
+        "id": "q3",
+        "query": "remember answers to costly calculations so they aren't recomputed",
+        "queryNorm": 4.749604440925702,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "caching",
+              "cap-theorem",
+              "database-migrations",
+              "circuit-breaker",
+              "idempotency",
+              "retries-backoff",
+              "observability",
+              "connection-pooling",
+              "horizontal-scaling",
+              "deadlocks",
+              "message-queues",
+              "rate-limiting",
+              "db-indexing",
+              "jwt-authentication"
+            ],
+            "dot": [
+              "caching",
+              "circuit-breaker",
+              "deadlocks",
+              "connection-pooling",
+              "database-migrations",
+              "idempotency",
+              "retries-backoff",
+              "cap-theorem",
+              "message-queues",
+              "observability",
+              "horizontal-scaling",
+              "db-indexing",
+              "rate-limiting",
+              "jwt-authentication"
+            ],
+            "euclidean": [
+              "caching",
+              "cap-theorem",
+              "database-migrations",
+              "idempotency",
+              "retries-backoff",
+              "circuit-breaker",
+              "observability",
+              "horizontal-scaling",
+              "rate-limiting",
+              "message-queues",
+              "connection-pooling",
+              "deadlocks",
+              "jwt-authentication",
+              "db-indexing"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "caching",
+              "cap-theorem",
+              "database-migrations",
+              "circuit-breaker",
+              "idempotency",
+              "retries-backoff",
+              "observability",
+              "connection-pooling",
+              "horizontal-scaling",
+              "deadlocks",
+              "message-queues",
+              "rate-limiting",
+              "db-indexing",
+              "jwt-authentication"
+            ],
+            "dot": [
+              "caching",
+              "cap-theorem",
+              "database-migrations",
+              "circuit-breaker",
+              "idempotency",
+              "retries-backoff",
+              "observability",
+              "connection-pooling",
+              "horizontal-scaling",
+              "deadlocks",
+              "message-queues",
+              "rate-limiting",
+              "db-indexing",
+              "jwt-authentication"
+            ],
+            "euclidean": [
+              "caching",
+              "cap-theorem",
+              "database-migrations",
+              "circuit-breaker",
+              "idempotency",
+              "retries-backoff",
+              "observability",
+              "connection-pooling",
+              "horizontal-scaling",
+              "deadlocks",
+              "message-queues",
+              "rate-limiting",
+              "db-indexing",
+              "jwt-authentication"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.5604395604395604,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.8021978021978022,
+              "top1Agrees": true
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      },
+      {
+        "id": "q4",
+        "query": "prevent duplicate orders when a buyer clicks the button repeatedly",
+        "queryNorm": 4.830592033928795,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "deadlocks",
+              "idempotency",
+              "horizontal-scaling",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "cap-theorem",
+              "message-queues",
+              "circuit-breaker",
+              "db-indexing",
+              "jwt-authentication",
+              "database-migrations",
+              "observability",
+              "connection-pooling"
+            ],
+            "dot": [
+              "deadlocks",
+              "caching",
+              "idempotency",
+              "circuit-breaker",
+              "horizontal-scaling",
+              "retries-backoff",
+              "message-queues",
+              "connection-pooling",
+              "db-indexing",
+              "rate-limiting",
+              "database-migrations",
+              "cap-theorem",
+              "jwt-authentication",
+              "observability"
+            ],
+            "euclidean": [
+              "deadlocks",
+              "idempotency",
+              "horizontal-scaling",
+              "rate-limiting",
+              "retries-backoff",
+              "caching",
+              "cap-theorem",
+              "message-queues",
+              "circuit-breaker",
+              "db-indexing",
+              "jwt-authentication",
+              "database-migrations",
+              "observability",
+              "connection-pooling"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "deadlocks",
+              "idempotency",
+              "horizontal-scaling",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "cap-theorem",
+              "message-queues",
+              "circuit-breaker",
+              "db-indexing",
+              "jwt-authentication",
+              "database-migrations",
+              "observability",
+              "connection-pooling"
+            ],
+            "dot": [
+              "deadlocks",
+              "idempotency",
+              "horizontal-scaling",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "cap-theorem",
+              "message-queues",
+              "circuit-breaker",
+              "db-indexing",
+              "jwt-authentication",
+              "database-migrations",
+              "observability",
+              "connection-pooling"
+            ],
+            "euclidean": [
+              "deadlocks",
+              "idempotency",
+              "horizontal-scaling",
+              "caching",
+              "retries-backoff",
+              "rate-limiting",
+              "cap-theorem",
+              "message-queues",
+              "circuit-breaker",
+              "db-indexing",
+              "jwt-authentication",
+              "database-migrations",
+              "observability",
+              "connection-pooling"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.5824175824175825,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.9340659340659341,
+              "top1Agrees": true
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      },
+      {
+        "id": "q5",
+        "query": "my API calls get rejected once I hammer the endpoint",
+        "queryNorm": 4.868021234684709,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "retries-backoff",
+              "idempotency",
+              "caching",
+              "circuit-breaker",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "message-queues",
+              "jwt-authentication",
+              "database-migrations",
+              "horizontal-scaling",
+              "observability",
+              "db-indexing"
+            ],
+            "dot": [
+              "caching",
+              "circuit-breaker",
+              "deadlocks",
+              "retries-backoff",
+              "idempotency",
+              "connection-pooling",
+              "message-queues",
+              "rate-limiting",
+              "database-migrations",
+              "cap-theorem",
+              "jwt-authentication",
+              "horizontal-scaling",
+              "observability",
+              "db-indexing"
+            ],
+            "euclidean": [
+              "retries-backoff",
+              "idempotency",
+              "caching",
+              "circuit-breaker",
+              "rate-limiting",
+              "deadlocks",
+              "cap-theorem",
+              "connection-pooling",
+              "jwt-authentication",
+              "message-queues",
+              "database-migrations",
+              "horizontal-scaling",
+              "observability",
+              "db-indexing"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "retries-backoff",
+              "idempotency",
+              "caching",
+              "circuit-breaker",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "message-queues",
+              "jwt-authentication",
+              "database-migrations",
+              "horizontal-scaling",
+              "observability",
+              "db-indexing"
+            ],
+            "dot": [
+              "retries-backoff",
+              "idempotency",
+              "caching",
+              "circuit-breaker",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "message-queues",
+              "jwt-authentication",
+              "database-migrations",
+              "horizontal-scaling",
+              "observability",
+              "db-indexing"
+            ],
+            "euclidean": [
+              "retries-backoff",
+              "idempotency",
+              "caching",
+              "circuit-breaker",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "message-queues",
+              "jwt-authentication",
+              "database-migrations",
+              "horizontal-scaling",
+              "observability",
+              "db-indexing"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.7362637362637363,
+              "top1Agrees": false
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.9560439560439561,
+              "top1Agrees": true
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      },
+      {
+        "id": "q6",
+        "query": "give up quickly on an unhealthy remote service to avoid cascading outages",
+        "queryNorm": 4.6932387627099335,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "retries-backoff",
+              "caching",
+              "horizontal-scaling",
+              "circuit-breaker",
+              "message-queues",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "database-migrations",
+              "idempotency",
+              "observability",
+              "jwt-authentication",
+              "db-indexing"
+            ],
+            "dot": [
+              "caching",
+              "retries-backoff",
+              "circuit-breaker",
+              "deadlocks",
+              "connection-pooling",
+              "message-queues",
+              "horizontal-scaling",
+              "database-migrations",
+              "rate-limiting",
+              "cap-theorem",
+              "idempotency",
+              "observability",
+              "jwt-authentication",
+              "db-indexing"
+            ],
+            "euclidean": [
+              "retries-backoff",
+              "horizontal-scaling",
+              "caching",
+              "circuit-breaker",
+              "rate-limiting",
+              "cap-theorem",
+              "message-queues",
+              "deadlocks",
+              "database-migrations",
+              "connection-pooling",
+              "idempotency",
+              "jwt-authentication",
+              "observability",
+              "db-indexing"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "retries-backoff",
+              "caching",
+              "horizontal-scaling",
+              "circuit-breaker",
+              "message-queues",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "database-migrations",
+              "idempotency",
+              "observability",
+              "jwt-authentication",
+              "db-indexing"
+            ],
+            "dot": [
+              "retries-backoff",
+              "caching",
+              "horizontal-scaling",
+              "circuit-breaker",
+              "message-queues",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "database-migrations",
+              "idempotency",
+              "observability",
+              "jwt-authentication",
+              "db-indexing"
+            ],
+            "euclidean": [
+              "retries-backoff",
+              "caching",
+              "horizontal-scaling",
+              "circuit-breaker",
+              "message-queues",
+              "deadlocks",
+              "rate-limiting",
+              "cap-theorem",
+              "connection-pooling",
+              "database-migrations",
+              "idempotency",
+              "observability",
+              "jwt-authentication",
+              "db-indexing"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.7582417582417582,
+              "top1Agrees": false
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.8461538461538461,
+              "top1Agrees": true
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      },
+      {
+        "id": "q7",
+        "query": "nodes losing contact with each other and serving stale reads",
+        "queryNorm": 4.791135400036683,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "circuit-breaker",
+              "deadlocks",
+              "cap-theorem",
+              "caching",
+              "message-queues",
+              "retries-backoff",
+              "rate-limiting",
+              "horizontal-scaling",
+              "observability",
+              "connection-pooling",
+              "idempotency",
+              "database-migrations",
+              "jwt-authentication",
+              "db-indexing"
+            ],
+            "dot": [
+              "deadlocks",
+              "circuit-breaker",
+              "caching",
+              "message-queues",
+              "retries-backoff",
+              "connection-pooling",
+              "cap-theorem",
+              "observability",
+              "horizontal-scaling",
+              "rate-limiting",
+              "idempotency",
+              "database-migrations",
+              "db-indexing",
+              "jwt-authentication"
+            ],
+            "euclidean": [
+              "cap-theorem",
+              "rate-limiting",
+              "circuit-breaker",
+              "deadlocks",
+              "message-queues",
+              "retries-backoff",
+              "caching",
+              "horizontal-scaling",
+              "observability",
+              "connection-pooling",
+              "idempotency",
+              "database-migrations",
+              "jwt-authentication",
+              "db-indexing"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "circuit-breaker",
+              "deadlocks",
+              "cap-theorem",
+              "caching",
+              "message-queues",
+              "retries-backoff",
+              "rate-limiting",
+              "horizontal-scaling",
+              "observability",
+              "connection-pooling",
+              "idempotency",
+              "database-migrations",
+              "jwt-authentication",
+              "db-indexing"
+            ],
+            "dot": [
+              "circuit-breaker",
+              "deadlocks",
+              "cap-theorem",
+              "caching",
+              "message-queues",
+              "retries-backoff",
+              "rate-limiting",
+              "horizontal-scaling",
+              "observability",
+              "connection-pooling",
+              "idempotency",
+              "database-migrations",
+              "jwt-authentication",
+              "db-indexing"
+            ],
+            "euclidean": [
+              "circuit-breaker",
+              "deadlocks",
+              "cap-theorem",
+              "caching",
+              "message-queues",
+              "retries-backoff",
+              "rate-limiting",
+              "horizontal-scaling",
+              "observability",
+              "connection-pooling",
+              "idempotency",
+              "database-migrations",
+              "jwt-authentication",
+              "db-indexing"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.7362637362637363,
+              "top1Agrees": false
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.8021978021978022,
+              "top1Agrees": false
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      },
+      {
+        "id": "q8",
+        "query": "proving who a caller is with a cryptographically stamped credential",
+        "queryNorm": 4.8737816834793835,
+        "orders": {
+          "raw": {
+            "cosine": [
+              "idempotency",
+              "jwt-authentication",
+              "circuit-breaker",
+              "retries-backoff",
+              "cap-theorem",
+              "observability",
+              "caching",
+              "deadlocks",
+              "message-queues",
+              "horizontal-scaling",
+              "rate-limiting",
+              "connection-pooling",
+              "db-indexing",
+              "database-migrations"
+            ],
+            "dot": [
+              "circuit-breaker",
+              "deadlocks",
+              "caching",
+              "idempotency",
+              "jwt-authentication",
+              "retries-backoff",
+              "message-queues",
+              "connection-pooling",
+              "observability",
+              "cap-theorem",
+              "horizontal-scaling",
+              "db-indexing",
+              "database-migrations",
+              "rate-limiting"
+            ],
+            "euclidean": [
+              "jwt-authentication",
+              "idempotency",
+              "circuit-breaker",
+              "cap-theorem",
+              "retries-backoff",
+              "observability",
+              "message-queues",
+              "caching",
+              "deadlocks",
+              "rate-limiting",
+              "horizontal-scaling",
+              "connection-pooling",
+              "db-indexing",
+              "database-migrations"
+            ]
+          },
+          "normalized": {
+            "cosine": [
+              "idempotency",
+              "jwt-authentication",
+              "circuit-breaker",
+              "retries-backoff",
+              "cap-theorem",
+              "observability",
+              "caching",
+              "deadlocks",
+              "message-queues",
+              "horizontal-scaling",
+              "rate-limiting",
+              "connection-pooling",
+              "db-indexing",
+              "database-migrations"
+            ],
+            "dot": [
+              "idempotency",
+              "jwt-authentication",
+              "circuit-breaker",
+              "retries-backoff",
+              "cap-theorem",
+              "observability",
+              "caching",
+              "deadlocks",
+              "message-queues",
+              "horizontal-scaling",
+              "rate-limiting",
+              "connection-pooling",
+              "db-indexing",
+              "database-migrations"
+            ],
+            "euclidean": [
+              "idempotency",
+              "jwt-authentication",
+              "circuit-breaker",
+              "retries-backoff",
+              "cap-theorem",
+              "observability",
+              "caching",
+              "deadlocks",
+              "message-queues",
+              "horizontal-scaling",
+              "rate-limiting",
+              "connection-pooling",
+              "db-indexing",
+              "database-migrations"
+            ]
+          }
+        },
+        "agreementWithCosine": {
+          "raw": {
+            "dot": {
+              "identical": false,
+              "kendallTau": 0.5164835164835165,
+              "top1Agrees": false
+            },
+            "euclidean": {
+              "identical": false,
+              "kendallTau": 0.8901098901098901,
+              "top1Agrees": false
+            }
+          },
+          "normalized": {
+            "dot": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            },
+            "euclidean": {
+              "identical": true,
+              "kendallTau": 1,
+              "top1Agrees": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "experiment": "07-zero-overlap-retrieval",
+  "researchQuestion": "Does semantic search rank the intended document highly when the query shares no words with it?",
+  "environment": {
+    "timestamp": "2026-12-21T14:41:37.798Z",
+    "git": {
+      "commit": "e9a7c2338f368e00d926f5d1cf010768a285fca7",
+      "uncommittedChanges": false
+    },
+    "model": {
+      "id": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "upstream": "intfloat/multilingual-e5-small",
+      "license": "MIT",
+      "dtype": "fp32",
+      "pooling": "mean",
+      "dimensions": 384,
+      "maxTokens": 512,
+      "prefixes": {
+        "query": "query: ",
+        "passage": "passage: "
+      }
+    },
+    "runtime": {
+      "node": "v22.14.0",
+      "transformersJs": "4.3.2"
+    },
+    "machine": {
+      "platform": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "cpuCount": 12,
+      "memoryGiB": 24
+    }
+  },
+  "results": {
+    "overlapCheck": [
+      {
+        "id": "q1",
+        "exact": [],
+        "prefix": []
+      },
+      {
+        "id": "q2",
+        "exact": [],
+        "prefix": []
+      },
+      {
+        "id": "q3",
+        "exact": [],
+        "prefix": []
+      },
+      {
+        "id": "q4",
+        "exact": [],
+        "prefix": []
+      },
+      {
+        "id": "q5",
+        "exact": [],
+        "prefix": []
+      },
+      {
+        "id": "q6",
+        "exact": [],
+        "prefix": []
+      },
+      {
+        "id": "q7",
+        "exact": [],
+        "prefix": []
+      },
+      {
+        "id": "q8",
+        "exact": [],
+        "prefix": []
+      }
+    ],
+    "results": [
+      {
+        "id": "q1",
+        "query": "my SELECT statements crawl as the dataset grows",
+        "relevant": "db-indexing",
+        "rank": 3,
+        "score": 0.820222882119174,
+        "top3": [
+          {
+            "id": "cap-theorem",
+            "score": 0.8214058352040053
+          },
+          {
+            "id": "deadlocks",
+            "score": 0.8203337633568683
+          },
+          {
+            "id": "db-indexing",
+            "score": 0.820222882119174
+          }
+        ],
+        "lowestScore": 0.7815544178850623,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": []
+      },
+      {
+        "id": "q2",
+        "query": "reuse sockets to the SQL server rather than dialing for each call",
+        "relevant": "connection-pooling",
+        "rank": 1,
+        "score": 0.8441395991955358,
+        "top3": [
+          {
+            "id": "connection-pooling",
+            "score": 0.8441395991955358
+          },
+          {
+            "id": "cap-theorem",
+            "score": 0.8315709604218186
+          },
+          {
+            "id": "database-migrations",
+            "score": 0.8277456947090976
+          }
+        ],
+        "lowestScore": 0.7843326350974429,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": [
+          "rate-limiting",
+          "message-queues",
+          "jwt-authentication",
+          "retries-backoff",
+          "deadlocks"
+        ]
+      },
+      {
+        "id": "q3",
+        "query": "remember answers to costly calculations so they aren't recomputed",
+        "relevant": "caching",
+        "rank": 1,
+        "score": 0.8517511682973664,
+        "top3": [
+          {
+            "id": "caching",
+            "score": 0.8517511682973664
+          },
+          {
+            "id": "cap-theorem",
+            "score": 0.8307260012072877
+          },
+          {
+            "id": "database-migrations",
+            "score": 0.8277118283192566
+          }
+        ],
+        "lowestScore": 0.7945873389332706,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": []
+      },
+      {
+        "id": "q4",
+        "query": "prevent duplicate orders when a buyer clicks the button repeatedly",
+        "relevant": "idempotency",
+        "rank": 2,
+        "score": 0.831238938157369,
+        "top3": [
+          {
+            "id": "deadlocks",
+            "score": 0.8516558652984554
+          },
+          {
+            "id": "idempotency",
+            "score": 0.831238938157369
+          },
+          {
+            "id": "horizontal-scaling",
+            "score": 0.8287060284811724
+          }
+        ],
+        "lowestScore": 0.7846445645372566,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": [
+          "retries-backoff"
+        ]
+      },
+      {
+        "id": "q5",
+        "query": "my API calls get rejected once I hammer the endpoint",
+        "relevant": "rate-limiting",
+        "rank": 6,
+        "score": 0.821627476640127,
+        "top3": [
+          {
+            "id": "retries-backoff",
+            "score": 0.8430240549131027
+          },
+          {
+            "id": "idempotency",
+            "score": 0.8377803747918253
+          },
+          {
+            "id": "caching",
+            "score": 0.8326791793824228
+          }
+        ],
+        "lowestScore": 0.7652250893623874,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": [
+          "idempotency",
+          "circuit-breaker"
+        ]
+      },
+      {
+        "id": "q6",
+        "query": "give up quickly on an unhealthy remote service to avoid cascading outages",
+        "relevant": "circuit-breaker",
+        "rank": 4,
+        "score": 0.8223963094953097,
+        "top3": [
+          {
+            "id": "retries-backoff",
+            "score": 0.8475368996055311
+          },
+          {
+            "id": "caching",
+            "score": 0.827689515837021
+          },
+          {
+            "id": "horizontal-scaling",
+            "score": 0.8254660065871589
+          }
+        ],
+        "lowestScore": 0.7735095546151658,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": [
+          "observability",
+          "retries-backoff"
+        ]
+      },
+      {
+        "id": "q7",
+        "query": "nodes losing contact with each other and serving stale reads",
+        "relevant": "cap-theorem",
+        "rank": 3,
+        "score": 0.8261190261193596,
+        "top3": [
+          {
+            "id": "circuit-breaker",
+            "score": 0.82718152948825
+          },
+          {
+            "id": "deadlocks",
+            "score": 0.8269805733743494
+          },
+          {
+            "id": "cap-theorem",
+            "score": 0.8261190261193596
+          }
+        ],
+        "lowestScore": 0.7836494591722521,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": [
+          "caching",
+          "deadlocks"
+        ]
+      },
+      {
+        "id": "q8",
+        "query": "proving who a caller is with a cryptographically stamped credential",
+        "relevant": "jwt-authentication",
+        "rank": 2,
+        "score": 0.8021557615129569,
+        "top3": [
+          {
+            "id": "idempotency",
+            "score": 0.802755944389715
+          },
+          {
+            "id": "jwt-authentication",
+            "score": 0.8021557615129569
+          },
+          {
+            "id": "circuit-breaker",
+            "score": 0.7999844162928663
+          }
+        ],
+        "lowestScore": 0.7599215015661147,
+        "keywordScoreOfRelevant": 0,
+        "documentsWithAnyKeywordMatch": []
+      }
+    ],
+    "summary": {
+      "queries": 8,
+      "hitsAt1": 2,
+      "hitsAt3": 6,
+      "meanReciprocalRank": 0.5104166666666666
+    }
+  }
+}

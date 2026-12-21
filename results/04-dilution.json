@@ -1,0 +1,131 @@
+{
+  "experiment": "04-dilution",
+  "researchQuestion": "How does adding irrelevant information to a document affect its similarity to a query, and what happens beyond the model's input limit?",
+  "environment": {
+    "timestamp": "2026-12-21T14:41:32.258Z",
+    "git": {
+      "commit": "e9a7c2338f368e00d926f5d1cf010768a285fca7",
+      "uncommittedChanges": false
+    },
+    "model": {
+      "id": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "upstream": "intfloat/multilingual-e5-small",
+      "license": "MIT",
+      "dtype": "fp32",
+      "pooling": "mean",
+      "dimensions": 384,
+      "maxTokens": 512,
+      "prefixes": {
+        "query": "query: ",
+        "passage": "passage: "
+      }
+    },
+    "runtime": {
+      "node": "v22.14.0",
+      "transformersJs": "4.3.2"
+    },
+    "machine": {
+      "platform": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "cpuCount": 12,
+      "memoryGiB": 24
+    }
+  },
+  "results": {
+    "query": "How does a circuit breaker protect a system from a failing dependency?",
+    "documentId": "circuit-breaker",
+    "dilution": [
+      {
+        "appended": 0,
+        "label": "+0 sentences",
+        "tokens": 59,
+        "truncated": false,
+        "cosine": 0.9151250447580658,
+        "rankInCorpus": 1,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered."
+      },
+      {
+        "appended": 1,
+        "label": "+1 sentences",
+        "tokens": 72,
+        "truncated": false,
+        "cosine": 0.8953181014411418,
+        "rankInCorpus": 1,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered. Tomatoes grow best in full sun with regular watering."
+      },
+      {
+        "appended": 2,
+        "label": "+2 sentences",
+        "tokens": 89,
+        "truncated": false,
+        "cosine": 0.8669921548574286,
+        "rankInCorpus": 1,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays."
+      },
+      {
+        "appended": 4,
+        "label": "+4 sentences",
+        "tokens": 118,
+        "truncated": false,
+        "cosine": 0.8511693113644321,
+        "rankInCorpus": 1,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn."
+      },
+      {
+        "appended": 8,
+        "label": "+8 sentences",
+        "tokens": 171,
+        "truncated": false,
+        "cosine": 0.8442221966309493,
+        "rankInCorpus": 1,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet."
+      },
+      {
+        "appended": 16,
+        "label": "+16 sentences",
+        "tokens": 273,
+        "truncated": false,
+        "cosine": 0.8268444746498976,
+        "rankInCorpus": 4,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm."
+      }
+    ],
+    "truncation": [
+      {
+        "label": "relevant text only",
+        "tokens": 59,
+        "truncated": false,
+        "cosine": 0.9151250447580658,
+        "rankInCorpus": 1,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered."
+      },
+      {
+        "label": "relevant text, then long filler",
+        "tokens": 915,
+        "truncated": true,
+        "cosine": 0.8140624015259408,
+        "rankInCorpus": 8,
+        "text": "When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm."
+      },
+      {
+        "label": "long filler, then relevant text",
+        "tokens": 915,
+        "truncated": true,
+        "cosine": 0.7819762522120173,
+        "rankInCorpus": 14,
+        "text": "Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. When a downstream dependency keeps failing, a circuit breaker stops sending it calls for a while and fails fast instead. After a cool-down period it lets a few trial calls through to check whether the dependency has recovered."
+      },
+      {
+        "label": "long filler only",
+        "tokens": 860,
+        "truncated": true,
+        "cosine": 0.7819762522120173,
+        "rankInCorpus": 14,
+        "text": "Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm. Tomatoes grow best in full sun with regular watering. The museum opens at nine and closes at five on weekdays. A pinch of salt brings out the sweetness in caramel. Migrating birds can travel thousands of kilometres each autumn. The novel follows three generations of a fishing family. Fresh basil loses its flavour quickly once it is chopped. The mountain trail is closed in winter because of snow. Watercolour paint dries lighter than it looks when wet. The orchestra rehearsed the symphony for six weeks. Sourdough bread needs a starter that is fed every day. The ferry crosses the bay twice each morning. Cats often sleep for more than twelve hours a day. The garden party was moved indoors because of the rain. Olive trees can live for hundreds of years. The football match ended in a draw after extra time. Knitting a scarf takes patience and a steady rhythm."
+      }
+    ]
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "experiment": "02-normalization",
+  "researchQuestion": "Does normalizing embedding vectors change cosine similarity, dot product and Euclidean distance, and do the unit-vector identities hold on real embeddings?",
+  "environment": {
+    "timestamp": "2026-12-21T14:41:28.535Z",
+    "git": {
+      "commit": "e9a7c2338f368e00d926f5d1cf010768a285fca7",
+      "uncommittedChanges": false
+    },
+    "model": {
+      "id": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "upstream": "intfloat/multilingual-e5-small",
+      "license": "MIT",
+      "dtype": "fp32",
+      "pooling": "mean",
+      "dimensions": 384,
+      "maxTokens": 512,
+      "prefixes": {
+        "query": "query: ",
+        "passage": "passage: "
+      }
+    },
+    "runtime": {
+      "node": "v22.14.0",
+      "transformersJs": "4.3.2"
+    },
+    "machine": {
+      "platform": "darwin",
+      "release": "27.3.0",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "cpuCount": 12,
+      "memoryGiB": 24
+    }
+  },
+  "results": {
+    "pairs": [
+      {
+        "category": "Identity",
+        "norms": {
+          "rawA": 4.591843784200457,
+          "rawB": 4.591843784200457,
+          "unitA": 1.0000000000000007,
+          "unitB": 1.0000000000000007
+        },
+        "cosine": {
+          "raw": 1,
+          "normalized": 1
+        },
+        "dot": {
+          "raw": 21.08502933850038,
+          "normalized": 1.0000000000000016
+        },
+        "euclidean": {
+          "raw": 0,
+          "normalized": 0
+        },
+        "identity": {
+          "squaredDistance": 0,
+          "twoMinusTwoCosine": 0,
+          "absoluteError": 0
+        },
+        "dotMinusCosineNormalized": 1.5543122344752192e-15
+      },
+      {
+        "category": "Related concepts",
+        "norms": {
+          "rawA": 4.591843784200457,
+          "rawB": 4.621755266283372,
+          "unitA": 1.0000000000000007,
+          "unitB": 1.0000000000000007
+        },
+        "cosine": {
+          "raw": 0.8771033104370404,
+          "normalized": 0.8771033104370397
+        },
+        "dot": {
+          "raw": 18.614218167180816,
+          "normalized": 0.8771033104370409
+        },
+        "euclidean": {
+          "raw": 2.284122314053448,
+          "normalized": 0.4957755330045265
+        },
+        "identity": {
+          "squaredDistance": 0.24579337912592233,
+          "twoMinusTwoCosine": 0.24579337912592059,
+          "absoluteError": 1.7486012637846216e-15
+        },
+        "dotMinusCosineNormalized": 1.2212453270876722e-15
+      },
+      {
+        "category": "Unrelated concepts",
+        "norms": {
+          "rawA": 4.591843784200457,
+          "rawB": 4.550032145972275,
+          "unitA": 1.0000000000000007,
+          "unitB": 1.0000000000000002
+        },
+        "cosine": {
+          "raw": 0.8110626181395563,
+          "normalized": 0.8110626181395562
+        },
+        "dot": {
+          "raw": 16.945561150113203,
+          "normalized": 0.8110626181395568
+        },
+        "euclidean": {
+          "raw": 2.810106682611011,
+          "normalized": 0.6147151891086552
+        },
+        "identity": {
+          "squaredDistance": 0.37787476372088974,
+          "twoMinusTwoCosine": 0.3778747637208877,
+          "absoluteError": 2.0539125955565396e-15
+        },
+        "dotMinusCosineNormalized": 6.661338147750939e-16
+      },
+      {
+        "category": "Paraphrasing",
+        "norms": {
+          "rawA": 4.693750267823507,
+          "rawB": 4.658740445840625,
+          "unitA": 1.0000000000000007,
+          "unitB": 1.0000000000000004
+        },
+        "cosine": {
+          "raw": 0.8949864328993881,
+          "normalized": 0.894986432899388
+        },
+        "dot": {
+          "raw": 19.57063630146566,
+          "normalized": 0.894986432899389
+        },
+        "euclidean": {
+          "raw": 2.1433342052683404,
+          "normalized": 0.45828717438002353
+        },
+        "identity": {
+          "squaredDistance": 0.2100271342012261,
+          "twoMinusTwoCosine": 0.2100271342012241,
+          "absoluteError": 1.9984014443252818e-15
+        },
+        "dotMinusCosineNormalized": 9.992007221626409e-16
+      },
+      {
+        "category": "Negation",
+        "norms": {
+          "rawA": 4.57520451761061,
+          "rawB": 4.7297715228426265,
+          "unitA": 1,
+          "unitB": 1.0000000000000009
+        },
+        "cosine": {
+          "raw": 0.9598429097258195,
+          "normalized": 0.9598429097258188
+        },
+        "dot": {
+          "raw": 20.77068577501886,
+          "normalized": 0.9598429097258196
+        },
+        "euclidean": {
+          "raw": 1.3273520581292362,
+          "normalized": 0.28339756623577944
+        },
+        "identity": {
+          "squaredDistance": 0.08031418054836299,
+          "twoMinusTwoCosine": 0.08031418054836248,
+          "absoluteError": 5.134781488891349e-16
+        },
+        "dotMinusCosineNormalized": 8.881784197001252e-16
+      },
+      {
+        "category": "Antonyms",
+        "norms": {
+          "rawA": 4.747849265690525,
+          "rawB": 4.715418568201973,
+          "unitA": 1.0000000000000007,
+          "unitB": 1.0000000000000007
+        },
+        "cosine": {
+          "raw": 0.954465877594759,
+          "normalized": 0.954465877594757
+        },
+        "dot": {
+          "raw": 21.36867425607292,
+          "normalized": 0.9544658775947582
+        },
+        "euclidean": {
+          "raw": 1.4282494218154662,
+          "normalized": 0.30177515605245636
+        },
+        "identity": {
+          "squaredDistance": 0.0910682448104844,
+          "twoMinusTwoCosine": 0.09106824481048603,
+          "absoluteError": 1.6375789613221059e-15
+        },
+        "dotMinusCosineNormalized": 1.2212453270876722e-15
+      },
+      {
+        "category": "Exact identifiers",
+        "norms": {
+          "rawA": 4.731871014777436,
+          "rawB": 4.6463451673070875,
+          "unitA": 1.0000000000000009,
+          "unitB": 1.0000000000000004
+        },
+        "cosine": {
+          "raw": 0.9764612794333732,
+          "normalized": 0.9764612794333732
+        },
+        "dot": {
+          "raw": 21.468385923579614,
+          "normalized": 0.9764612794333746
+        },
+        "euclidean": {
+          "raw": 1.020957818467326,
+          "normalized": 0.2169733650318729
+        },
+        "identity": {
+          "squaredDistance": 0.047077441133254364,
+          "twoMinusTwoCosine": 0.04707744113325352,
+          "absoluteError": 8.465450562766819e-16
+        },
+        "dotMinusCosineNormalized": 1.3322676295501878e-15
+      },
+      {
+        "category": "Multilingual",
+        "norms": {
+          "rawA": 4.52331710191673,
+          "rawB": 4.668568198451494,
+          "unitA": 1.0000000000000009,
+          "unitB": 1.0000000000000007
+        },
+        "cosine": {
+          "raw": 0.9007220687331394,
+          "normalized": 0.9007220687331383
+        },
+        "dot": {
+          "raw": 19.020921160812065,
+          "normalized": 0.9007220687331398
+        },
+        "euclidean": {
+          "raw": 2.052823496178109,
+          "normalized": 0.4455960755367174
+        },
+        "identity": {
+          "squaredDistance": 0.19855586253372393,
+          "twoMinusTwoCosine": 0.19855586253372337,
+          "absoluteError": 5.551115123125783e-16
+        },
+        "dotMinusCosineNormalized": 1.4432899320127035e-15
+      },
+      {
+        "category": "Code identifiers",
+        "norms": {
+          "rawA": 4.684099706900589,
+          "rawB": 4.713054940148318,
+          "unitA": 1.0000000000000002,
+          "unitB": 1.0000000000000013
+        },
+        "cosine": {
+          "raw": 0.8921850295799231,
+          "normalized": 0.8921850295799216
+        },
+        "dot": {
+          "raw": 19.696250773852135,
+          "normalized": 0.892185029579923
+        },
+        "euclidean": {
+          "raw": 2.1820117747937253,
+          "normalized": 0.4643597106125358
+        },
+        "identity": {
+          "squaredDistance": 0.21562994084015796,
+          "twoMinusTwoCosine": 0.21562994084015674,
+          "absoluteError": 1.2212453270876722e-15
+        },
+        "dotMinusCosineNormalized": 1.3322676295501878e-15
+      },
+      {
+        "category": "Ambiguity",
+        "norms": {
+          "rawA": 4.579992672979526,
+          "rawB": 4.460118083115493,
+          "unitA": 1.0000000000000002,
+          "unitB": 1.000000000000001
+        },
+        "cosine": {
+          "raw": 0.8991503041818297,
+          "normalized": 0.8991503041818285
+        },
+        "dot": {
+          "raw": 18.36722032885907,
+          "normalized": 0.8991503041818297
+        },
+        "euclidean": {
+          "raw": 2.033358193275815,
+          "normalized": 0.4491095541583856
+        },
+        "identity": {
+          "squaredDistance": 0.2016993916363439,
+          "twoMinusTwoCosine": 0.20169939163634298,
+          "absoluteError": 9.159339953157541e-16
+        },
+        "dotMinusCosineNormalized": 1.2212453270876722e-15
+      }
+    ],
+    "rawNormRange": {
+      "min": 4.460118083115493,
+      "max": 4.747849265690525
+    }
+  }
+}
