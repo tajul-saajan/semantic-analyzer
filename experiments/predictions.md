@@ -39,11 +39,11 @@ Which pair do you expect the model to get most "wrong" from a human point of vie
 
 | Question | Prediction |
 | --- | --- |
-| Does normalizing change cosine similarity? | |
-| Does it change the dot product? | |
-| Does it change Euclidean distance? | |
-| Raw vector magnitudes: all ≈ 1, or something else? Roughly what range? | |
-| Does ‖u − v‖² = 2 − 2·cos hold exactly, approximately, or not at all on real vectors? | |
+| Does normalizing change cosine similarity? |no |
+| Does it change the dot product? | yes|
+| Does it change Euclidean distance? | yes|
+| Raw vector magnitudes: all ≈ 1, or something else? Roughly what range? |do not follow |
+| Does ‖u − v‖² = 2 − 2·cos hold exactly, approximately, or not at all on real vectors? | cant recall the formula|
 
 ## Experiment 3: ranking equivalence (`npm run exp:ranking`)
 
